@@ -59,9 +59,10 @@ The analysis was organized into three parts:
 
 - Testing presence did not differ significantly across building types (Chi-square test, p = 0.821).
 
-![test-related records of different types of buildings](outputs/figures/spatial/test-related%20records%20of%20different%20types%20of%20buildings.png)
+![test-related records of different types of buildings](../outputs/figures/spatial/test-related%20records%20of%20different%20types%20of%20buildings.png)
 
-![testing coverage of different types of buildings](outputs/figures/spatial/testing%20coverage%20of%20different%20types%20of%20buildings.png)
+
+![testing coverage of different types of buildings](../outputs/figures/spatial/testing%20coverage%20of%20different%20types%20of%20buildings.png)
 
 - Testing-page counts among buildings with testing records showed significant overall differences across building types (Kruskal–Wallis test, p = 0.008).
 - Hospitality buildings had the highest mean number of associated testing pages, while mixed-use buildings had the lowest.
@@ -70,9 +71,19 @@ The analysis was organized into three parts:
 ### 3.3 Building Characteristics
 
 - Mann–Whitney U tests identified significant differences between tested and untested buildings in building area, number of floors, year built, and total units.
+
+![Mann-Whitey U test](../outputs/figures/spatial/Mann-Whitey%20U%20test.png)
 - Welch's t-tests confirmed significant differences in mean building area and year built.
+
+![Welch's t-test results](../outputs/figures/spatial/Welch's%20t-test%20results.png)
+
+
 - Spearman correlation analysis showed weak but statistically significant positive associations between the five examined building characteristics and testing-page counts.
+
+![correlation of building characteristics](../outputs/figures/spatial/correlation%20of%20building%20characteristics.png)
+ 
 - In the multiple logistic regression model, building area remained significantly associated with testing presence after controlling for floors and year built (OR = 1.290, p = 0.005). Floors and year built were not statistically significant in the adjusted model.
+![logit regression result](../outputs/figures/spatial/logit%20regression%20result.png)
 
 ## 4. Overall Conclusion
 
