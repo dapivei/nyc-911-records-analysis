@@ -40,10 +40,10 @@ The analysis was organized into three parts:
 
 ### 3.1 Spatial Distribution
 
-- Overall building-level testing coverage was 35.6% among the 970 sampled buildings.
+- From the building level: Testing-related archival records were unevenly distributed across the Lower Manhattan building samples, which present a right-skewed form.
 ![distribution of test counts of buildings](../outputs/figures/spatial/distribution%20of%20test%20counts%20of%20buildings.png)
 
-- Testing-related archival records were unevenly distributed across buildings and Tax Blocks.
+- From the tax block level : The distribution of testing-related pages varied substantially across Tax Blocks. However, a higher volume of associated pages did not necessarily correspond to a higher building-level testing coverage rate. For example, Tax Block 1-00151 had 278 associated testing-related pages, while only 12.5% of its sampled buildings had testing records. In contrast, Tax Block 1-00126 had a 100% sample testing coverage rate despite having only two sampled buildings.
 
 ![heatmap of testing counts by tax block](../outputs/figures/spatial/%20heatmap%20of%20testing%20counts%20by%20tax%20block.png)
 
@@ -53,7 +53,7 @@ The analysis was organized into three parts:
 ![test-related records of tax blocks](../outputs/figures/spatial/test-related%20records%20of%20tax%20blocks.png)
 
 
-- A higher volume of associated testing pages did not necessarily indicate higher building-level testing coverage.
+- Conclusion: These patterns suggest that page volume and building-level testing presence capture different aspects of the spatial distribution of archival records.
 
 ### 3.2 Building Type
 
@@ -67,6 +67,7 @@ The analysis was organized into three parts:
 - Testing-page counts among buildings with testing records showed significant overall differences across building types (Kruskal–Wallis test, p = 0.008).
 - Hospitality buildings had the highest mean number of associated testing pages, while mixed-use buildings had the lowest.
 - However, no individual pairwise differences remained statistically significant after Holm correction.
+- Conclusion: Building type was not significantly associated with the presence of testing-related records, although the overall distribution of testing-page counts differed across building types.
 
 ### 3.3 Building Characteristics
 
@@ -82,6 +83,7 @@ The analysis was organized into three parts:
 
 ![correlation of building characteristics](../outputs/figures/spatial/correlation%20of%20building%20characteristics.png)
  
+- On account of the high correlation of different indexes, we only chose the building area(size),year built(age) and floors(height) as the indexes.
 - In the multiple logistic regression model, building area remained significantly associated with testing presence after controlling for floors and year built (OR = 1.290, p = 0.005). Floors and year built were not statistically significant in the adjusted model.
 ![logit regression result](../outputs/figures/spatial/logit%20regression%20result.png)
 
