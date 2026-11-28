@@ -12,7 +12,7 @@ The analysis focuses on three main questions:
 
 ## 2. Data and Analysis
 
-The dataset was filtered to include 970 unique buildings across 126 Lower Manhattan Tax Blocks.
+The dataset was filtered to include 970 unique buildings across 126 Lower Manhattan Tax Blocks.The data used include buildings.parquet and buildings_mention.parquet.
 
 The analysis was organized into three parts:
 
