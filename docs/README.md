@@ -41,13 +41,26 @@ The analysis was organized into three parts:
 ### 3.1 Spatial Distribution
 
 - Overall building-level testing coverage was 35.6% among the 970 sampled buildings.
-- ![distribution of test counts of buildings](outputs/figures/spatial/distribution of test counts of buildings.png)
+- ![Distribution of Test Counts of Buildings](outputs/figures/spatial/distribution%20of%20test%20counts%20of%20buildings.png)
+
 - Testing-related archival records were unevenly distributed across buildings and Tax Blocks.
+
+![heatmap of testing counts by tax block](outputs/figures/spatial/%20heatmap%20of%20testing%20counts%20by%20tax%20block.png)
+
+![heatmap of testing coverage by tax block](outputs/figures/spatial/%20heatmap%20of%20testing%20coverage%20by%20tax%20block.png)
+
+![test-related records of tax blocks](outputs/figures/spatial/test-related%20records%20of%20tax%20blocks.png)
+
 - A higher volume of associated testing pages did not necessarily indicate higher building-level testing coverage.
 
 ### 3.2 Building Type
 
 - Testing presence did not differ significantly across building types (Chi-square test, p = 0.821).
+
+![test-related records of different types of buildings](outputs/figures/spatial/test-related%20records%20of%20different%20types%20of%20buildings.png)
+
+![testing coverage of different types of buildings](outputs/figures/spatial/testing%20coverage%20of%20different%20types%20of%20buildings.png)
+
 - Testing-page counts among buildings with testing records showed significant overall differences across building types (Kruskal–Wallis test, p = 0.008).
 - Hospitality buildings had the highest mean number of associated testing pages, while mixed-use buildings had the lowest.
 - However, no individual pairwise differences remained statistically significant after Holm correction.
