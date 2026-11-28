@@ -41,6 +41,7 @@ The analysis was organized into three parts:
 ### 3.1 Spatial Distribution
 
 - Overall building-level testing coverage was 35.6% among the 970 sampled buildings.
+- ![distribution of test counts of buildings](outputs/figures/spatial/distribution of test counts of buildings.png)
 - Testing-related archival records were unevenly distributed across buildings and Tax Blocks.
 - A higher volume of associated testing pages did not necessarily indicate higher building-level testing coverage.
 
