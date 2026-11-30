@@ -12,7 +12,7 @@ The release came after years of demands from first responders, elected officials
 News coverage has focused on single documents, such as the Harding memo on possible lawsuits against the City.[^2] But the central questions about the response can't be answered from any one document:
 * **Who held the response together?** Which organizations connected the different parts of the response, and when did that change? (RQ1)
 * **Where did testing go?** Which buildings were tested, and how soon? (RQ2)
-* **What were officials worried about?** Did internal language about risk and liability move ahead of what the public was told? (language analysis)
+* **What were officials worried about?** How did the City's internal documents (mostly memos and emails from the Department of Environmental Protection) differ from what the public was told, regarding legal matters and the tone about health risks? (language analysis)
 
 Answering them takes the whole archive, cleaned and linked. Reading it as data also shows its limits: whose files were released, and who is missing from them.
 
@@ -44,7 +44,7 @@ Answering them takes the whole archive, cleaned and linked. Reading it as data a
 ![Organizations that connected the response beyond their paperwork volume, month by month](outputs/figures/network/fig6_monthly_relay.png)
 
 **Language analysis: how the City talked about legal and health risk**
-* **When legal attention rose in the City's internal documents, public reassurance did not increase but declined.** Legal attention rose in 2002. Reassuring phrases ("below the level of concern", "no health risk") nearly disappeared from public documents by mid-2002, as the City moved from saying the air was safe to cleaning buildings and homes. About 70% of internal legal words in 2002 were about the contracts and licenses for that cleanup.
+* **When legal attention rose in the City's internal documents, public reassurance did not increase but declined.** Legal attention rose in 2002. Reassuring phrases ("below the level of concern", "no health risk") nearly disappeared from public documents by mid-2002, as the City moved from saying the air was safe to cleaning buildings and homes. About 70% of internal legal words in 2002 were in documents about that cleanup.
 * **Internal documents mention legal matters about 2.7 times as often as public documents** (95% range: 1.4 to 7.2 times).
 * **Legal attention in the City's internal documents rose in 2002:** from about 1 legal word per 10,000 words in late 2001 to mostly 2.5–6 in 2002. It fell back in early 2003 and rose again in mid-2003.
 * **Public health statements were not more reassuring than internal ones.** They sounded more negative before April 2002 and more positive after. News articles were the most negative of all.
