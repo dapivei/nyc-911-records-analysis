@@ -4,17 +4,18 @@
 
 This project examines the spatial distribution of environmental testing-related archival records across Lower Manhattan following the September 11 attacks.
 
-The analysis focuses on three main questions:
+The analysis focuses on four main questions:
 
 - How were testing-related records distributed across buildings and Tax Blocks?
 - Did testing patterns differ across building types?
 - Were building characteristics associated with testing presence?
+- Did some buildings get testing records earlier than others?
 
 ## 2. Data and Analysis
 
 The dataset was filtered to include 970 unique buildings across 126 Lower Manhattan Tax Blocks.The data used include buildings.parquet and buildings_mention.parquet.
 
-The analysis was organized into three parts:
+The analysis was organized into four parts:
 
 ### 2.1 Spatial Distribution of Testing-Related Records
 
@@ -35,6 +36,13 @@ The analysis was organized into three parts:
 - Conducted Mann–Whitney U tests and Welch's t-tests.
 - Examined correlations between building characteristics and testing-page counts using Spearman correlation.
 - Used multiple logistic regression to examine the relationship between building characteristics and testing presence.
+
+### 2.4 Timing of Testing Records
+
+- Used the 846 buildings with a building number (BIN), leaving out lot-level (BBL) rows so the same place is not counted twice.
+- Defined each building's first testing record as the earliest lab or sampling report tagged to it after 9/11.
+- Used the document date as a proxy for the testing date. For lab reports that state a sample date, the two are within 30 days in 91% of cases.
+- Compared how quickly commercial, residential, large and small buildings got a testing record, using cumulative curves and log-rank tests, also within groups of buildings named on a similar number of pages.
 
 ## 3. Key Findings
 
@@ -86,6 +94,15 @@ The analysis was organized into three parts:
 - On account of the high correlation of different indexes, we only chose the building area(size),year built(age) and floors(height) as the indexes.
 - In the multiple logistic regression model, building area remained significantly associated with testing presence after controlling for floors and year built (OR = 1.290, p = 0.005). Floors and year built were not statistically significant in the adjusted model.
 ![logit regression result](../outputs/figures/spatial/logit%20regression%20result.png)
+
+### 3.4 Timing of Testing Records
+
+- 166 of the 846 buildings had a dated lab or sampling report by the end of 2003 (notebook: [`src/analysis/spatial/testing_timing.ipynb`](../src/analysis/spatial/testing_timing.ipynb)).
+![testing timing](../outputs/figures/spatial/testing_timing.png)
+
+- By building type: A larger percentage of commercial buildings had a record by the end (22% vs 15%), but residential buildings got their first records earlier (median February 2002 vs June 2002). Among buildings named on a similar number of pages, there was no difference (log-rank test, p = 0.84).
+- By building size: Large buildings got records earlier and more often (28% vs 16%, log-rank test, p < 0.001). Among buildings named on many pages, all sizes ended at about the same percentage (49–56%), although large buildings got theirs sooner (19.5% by December 2001, against 0% of small ones).
+- Conclusion: The hypothesis that commercial buildings were tested earlier is not supported. Testing records closely follow how often a building appears in the archive. The dates show when testing appears in the archive, not who decided the order, since much of the 2002 testing came from the EPA apartment cleanup program, which residents requested.
 
 ## 4. Overall Conclusion
 
