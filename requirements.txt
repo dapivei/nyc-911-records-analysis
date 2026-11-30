@@ -13,3 +13,5 @@ matplotlib
 jupyter
 # analysis (language):
 vaderSentiment
+# analysis (spatial):
+statsmodels

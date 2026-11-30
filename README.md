@@ -106,7 +106,7 @@ Each `src/` folder follows the same layout:
 
 ## Getting started
 
-You need Python 3.10+ and [Git LFS](https://git-lfs.com).
+You need Python 3.12+ and [Git LFS](https://git-lfs.com).
 
 ```bash
 git clone https://github.com/dapivei/nyc-911-records-analysis.git
