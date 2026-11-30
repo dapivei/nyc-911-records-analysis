@@ -46,8 +46,8 @@ Answering them takes the whole archive, cleaned and linked. Reading it as data a
 **RQ3: how the City talked about legal and health risk**
 * **When legal attention rose in the City's internal documents, public reassurance did not increase but declined.** Legal attention rose in 2002. Reassuring phrases ("below the level of concern", "no health risk") nearly disappeared from public documents by mid-2002, as the City moved from saying the air was safe to cleaning buildings and homes. About 70% of internal legal words in 2002 were in documents about that cleanup.
 * **Internal documents mention legal matters about 2.7 times as often as public documents** (95% range: 1.4 to 7.2 times).
-* **Legal attention in the City's internal documents rose in 2002:** from about 1 legal word per 10,000 words in late 2001 to mostly 2.5–6 in 2002. It fell back in early 2003 and rose again in mid-2003.
-* **Public health statements were not more reassuring than internal ones.** They sounded more negative before April 2002 and more positive after. News articles were the most negative of all.
+* **Legal attention in the City's internal documents rose in 2002:** from about 1 legal word per 10,000 words in October–November 2001 to mostly 2.5–6 in 2002. It fell back in early 2003 and rose again in mid-2003.
+* **Public health statements were not more reassuring than internal ones.** They sounded more negative in 2001, when most of them were written. News articles were the most negative of all.
 
 Details, caveats and policy implications are in [`docs/`](docs/).
 
