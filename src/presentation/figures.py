@@ -173,7 +173,7 @@ def connectors_per_month(tm: pd.DataFrame, phases: list[tuple[str, str, str]]):
     counts = sig.groupby(pd.PeriodIndex(sig["month"], freq="M")).size().reindex(months, fill_value=0)
     fig, ax = plt.subplots(figsize=(10, 3.9), facecolor=SURFACE)
     x = np.arange(len(months))
-    colors = [ACCENT if m < pd.Period("2001-12", "M") else "#8db7ea" for m in months]
+    colors = [ACCENT if m < pd.Period("2001-12", "M") else "#5a8fd6" for m in months]
     ax.bar(x, counts.to_numpy(), color=colors, width=0.72)
     for xi, c in zip(x, counts):
         ax.text(xi, c + 0.3, str(c), ha="center", fontsize=BASE, color=INK, fontweight="bold")

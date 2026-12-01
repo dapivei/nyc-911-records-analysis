@@ -5,7 +5,7 @@ import { computed, ref } from 'vue'
 import months from '@figures/slides/connectors_by_month.json'
 import { KIND_COLOR, INK, INK2, GRID } from './kinds.js'
 
-const W = 560, H = 300, PAD = { l: 8, r: 8, t: 46, b: 44 }
+const W = 560, H = 280, PAD = { l: 8, r: 8, t: 46, b: 44 }
 const BREAK = months.findIndex(m => m.month === '2001-12')     // start of the clean-up phase (data-driven)
 const maxCount = Math.max(...months.map(m => m.count))
 const step = (W - PAD.l - PAD.r) / months.length
@@ -38,7 +38,7 @@ function tickLabel(m, i) {
         <rect :x="PAD.l + i * step" :y="PAD.t - 30" :width="step" :height="H - PAD.t - PAD.b + 30 + 40"
               fill="transparent" />
         <rect :x="x(i)" :y="y(m.count)" :width="barW" :height="H - PAD.b - y(m.count)" rx="3"
-              :fill="i < BREAK ? '#2a78d6' : '#8db7ea'"
+              :fill="i < BREAK ? '#2a78d6' : '#5a8fd6'"
               :stroke="i === (hovered ?? selected) ? INK : 'none'" stroke-width="2" />
         <text :x="x(i) + barW / 2" :y="y(m.count) - 6" text-anchor="middle" class="count">{{ m.count }}</text>
         <text :x="x(i) + barW / 2" :y="H - PAD.b + 16" text-anchor="middle" class="tick">{{ tickLabel(m, i).name }}</text>
@@ -66,7 +66,7 @@ function tickLabel(m, i) {
 .count { font-size: 14px; font-weight: 700; fill: #0b0b0b; }
 .tick { font-size: 11.5px; fill: #52514e; }
 .phase { font-size: 14px; font-weight: 700; }
-.panel { width: 300px; min-height: 290px; background: #f7f7f5; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
+.panel { width: 300px; min-height: 270px; background: #f7f7f5; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
 .panel-h { font-size: 16px; margin-bottom: 2px; }
 .panel-s { font-size: 11.5px; color: #52514e; margin-bottom: 8px; line-height: 1.3; }
 .row { display: flex; align-items: center; gap: 7px; padding: 2px 0; }
@@ -74,5 +74,5 @@ function tickLabel(m, i) {
 .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rt { font-variant-numeric: tabular-nums; color: #52514e; }
 .more { font-size: 12px; color: #52514e; margin-top: 2px; }
-.hint { font-size: 11px; color: #94a3b8; margin-top: 8px; }
+.hint { font-size: 11px; color: #6b6a66; margin-top: 8px; }
 </style>

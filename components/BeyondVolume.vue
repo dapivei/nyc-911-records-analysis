@@ -6,7 +6,7 @@ import { computed, ref } from 'vue'
 import orgs from '@figures/slides/beyond_volume.json'
 import { KIND_COLOR, KINDS, INK, INK2, GRID } from './kinds.js'
 
-const W = 540, H = 360, X0 = 70, X1 = 330, T = 14, B = 34
+const W = 540, H = 295, X0 = 70, X1 = 330, T = 14, B = 34
 const yy = p => T + (H - T - B) * (1 - p / 100)
 const LABELED = ['DEP', 'DOHMH', 'DOB', 'U.S. EPA', 'Port Auth.', 'FDNY', 'Mayor']
 
@@ -67,7 +67,7 @@ function toggle(k) {
           <line :x1="X0" :x2="X1" :y1="yy(o.raw)" :y2="yy(o.adj)" stroke="transparent" stroke-width="10" />
           <line :x1="X0" :x2="X1" :y1="yy(o.raw)" :y2="yy(o.adj)" :stroke="KIND_COLOR[o.kind]"
                 :stroke-width="hovered === o || matches.includes(o) || LABELED.includes(o.name) ? 3 : 1.4"
-                :stroke-opacity="hovered && hovered !== o ? 0.15 : (LABELED.includes(o.name) || matches.includes(o) ? 1 : 0.45)" />
+                :stroke-opacity="hovered && hovered !== o ? 0.15 : (LABELED.includes(o.name) || matches.includes(o) ? 1 : 0.6)" />
           <circle :cx="X1" :cy="yy(o.adj)" r="3" :fill="KIND_COLOR[o.kind]"
                   :fill-opacity="hovered && hovered !== o ? 0.2 : 1" />
         </g>
@@ -97,7 +97,7 @@ function toggle(k) {
 .bv { font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; align-items: center; }
 .chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #cbd5e1; border-radius: 999px; padding: 1px 9px; background: #fff; font-size: 12px; }
-.chip.off { opacity: 0.4; }
+.chip.off { opacity: 0.6; }
 .chip .n { color: #52514e; font-size: 11px; }
 .search { border: 1px solid #cbd5e1; border-radius: 999px; padding: 1px 10px; font-size: 12px; width: 170px; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 4px; flex: none; }
@@ -109,5 +109,5 @@ function toggle(k) {
 .tip { width: 230px; background: #f7f7f5; border-radius: 10px; padding: 9px 11px; line-height: 1.45; margin-top: 12px; }
 .tip-n { font-weight: 700; font-size: 14px; display: flex; align-items: center; }
 .tip-k { color: #52514e; font-size: 12px; margin-bottom: 4px; }
-.hint { color: #94a3b8; font-size: 11px; margin-top: 6px; }
+.hint { color: #6b6a66; font-size: 11px; margin-top: 6px; }
 </style>
