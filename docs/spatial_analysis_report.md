@@ -92,7 +92,7 @@ The analysis was organized into four parts:
 ![correlation of building characteristics](../outputs/figures/spatial/correlation%20of%20building%20characteristics.png)
  
 - On account of the high correlation of different indexes, we only chose the building area(size),year built(age) and floors(height) as the indexes.
-- In the multiple logistic regression model, building area remained significantly associated with testing presence after controlling for floors and year built (OR = 1.290, p = 0.005). Floors and year built were not statistically significant in the adjusted model.
+- In the multiple logistic regression model, building area remained significantly associated with testing presence after controlling for floors and year built (p = 0.006). Floors and year built were not statistically significant in the adjusted model.
 ![logit regression result](../outputs/figures/spatial/logit%20regression%20result.png)
 
 ### 3.4 Timing of Testing Records
