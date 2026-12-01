@@ -15,3 +15,4 @@ jupyter
 vaderSentiment
 # analysis (spatial):
 statsmodels
+scikit-posthocs
