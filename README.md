@@ -164,7 +164,7 @@ You only need to rerun the scraper to refresh the archive. It takes several hour
 | 0. Ingestion | [`src/ingestion/`](src/ingestion/README.md) | [`docs/00.ingestion_report.md`](docs/00.ingestion_report.md) | [`notebooks/00.data_ingestion.ipynb`](notebooks/00.data_ingestion.ipynb) |
 | 1. Processing | [`src/processing/`](src/processing/README.md) | [`docs/01.processing_report.md`](docs/01.processing_report.md) | [`notebooks/01.process_pipeline.ipynb`](notebooks/01.process_pipeline.ipynb) |
 | 2. Network (RQ1) | [`src/analysis/network/`](src/analysis/network/README.md) | [`docs/02.network_analysis_report.md`](docs/02.network_analysis_report.md) | [`notebooks/02.network_centrality.ipynb`](notebooks/02.network_centrality.ipynb) |
-| 3. Spatial (RQ2) | `src/analysis/spatial/` | [`docs/spatial_analysis_report.md`](docs/spatial_analysis_report.md) | [`notebooks/03.1` to `03.4`](notebooks/) |
+| 3. Spatial (RQ2) | `src/analysis/spatial/` | [`docs/03.spatial_analysis_report.md`](docs/03.spatial_analysis_report.md) | [`notebooks/03.1` to `03.4`](notebooks/) |
 | 4. Language (RQ3) | [`src/analysis/language/`](src/analysis/language/README.md) | [`docs/04.language_analysis_report.md`](docs/04.language_analysis_report.md) | [`notebooks/04.language_analysis.ipynb`](notebooks/04.language_analysis.ipynb) |
 
 ## Reproducibility
