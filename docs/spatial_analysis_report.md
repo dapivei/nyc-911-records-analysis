@@ -13,7 +13,7 @@ The analysis focuses on four main questions:
 
 ## 2. Data and Analysis
 
-The dataset was filtered to include 846 unique buildings across 125 Lower Manhattan Tax Blocks.The data used include buildings.parquet and buildings_mention.parquet.
+The dataset was filtered to include 846 unique buildings across 125 Lower Manhattan Tax Blocks. The data used include buildings.parquet and building_mentions.parquet.
 
 The analysis was organized into four parts:
 
@@ -83,7 +83,7 @@ The analysis was organized into four parts:
 
 - Mann–Whitney U tests identified significant differences between tested and untested buildings in building area, number of floors, year built, and total units.
 
-![Mann-Whitey U test](../outputs/figures/spatial/Mann-Whitey%20U%20test.png)
+![Mann-Whitney U test](../outputs/figures/spatial/Mann-Whitey%20U%20test.png)
 - Welch's t-tests confirmed significant differences in mean building area and year built.
 
 ![Welch's t-test results](../outputs/figures/spatial/Welch's%20t-test%20results.png)
@@ -99,18 +99,18 @@ The analysis was organized into four parts:
 
 ### 3.4 Timing of Testing Records
 
-- 166 of the 846 buildings had a dated lab or sampling report by the end of 2003 (notebook: [`src/analysis/spatial/testing_timing.ipynb`](../src/analysis/spatial/testing_timing.ipynb)).
+- 166 of the 846 buildings had a dated lab or sampling report by the end of 2003 (notebook: [`notebooks/03.4_testing_timing.ipynb`](../notebooks/03.4_testing_timing.ipynb)).
 ![testing timing](../outputs/figures/spatial/testing_timing.png)
 
 - By building type: A larger percentage of commercial buildings had a record by the end (22% vs 15%), but residential buildings got their first records earlier (median February 2002 vs June 2002). Among buildings named on a similar number of pages, there was no difference (log-rank test, p = 0.84).
-- By building size: Large buildings got records earlier and more often (28% vs 16%, log-rank test, p < 0.001). Among buildings named on many pages, all sizes ended at about the same percentage (49–56%), although large buildings got theirs sooner (19.5% by December 2001, against 0% of small ones).
+- By building size: Large buildings got records earlier and more often (28% vs 16%, log-rank test, p < 0.001). Among buildings named on many pages, all sizes ended at about the same percentage (49–56%), although large buildings got theirs sooner (19.5% by December 2001, against 0% of small ones). Over the whole period, the size difference within these groups is not significant (log-rank test, p = 0.28).
 - Conclusion: The hypothesis that commercial buildings were tested earlier is not supported. Testing records closely follow how often a building appears in the archive. The dates show when testing appears in the archive, not who decided the order, since much of the 2002 testing came from the EPA apartment cleanup program, which residents requested.
 
 ## 4. Overall Conclusion
 
 The analysis found that testing-related archival records were unevenly distributed across Lower Manhattan buildings and Tax Blocks.
 
-Building type was not significantly associated with testing presence, while building area showed the most consistent association across the building-level analyses.
+Building type was not significantly associated with testing presence, while building area showed the most consistent association across the building-level analyses. This association largely reflects how often a building appears in the archive (section 3.4).
 
 The findings also highlight the importance of distinguishing between testing-page volume and building-level testing presence, as these measures capture different aspects of the archival record distribution.
 
