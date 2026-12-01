@@ -518,7 +518,7 @@ color: white
 <img src="@figures/network/fig5_observed_vs_null.png" class="fig mt-6" alt="Observed vs expected centrality" />
 <div class="caption">Observed vs. expected centrality from 100 frequency-preserving null networks.</div>
 
-<div class="takeaway mt-4 text-[13px]">“Every regulator above every advocacy group”: 100% of resamples on degree, 94% on betweenness. “All real-estate firms above advocacy”: only 39%.</div>
+<div class="takeaway mt-4 text-[13px]">“Every regulator above every advocacy group”: 100% of resamples on degree, 94% on betweenness. Median real-estate firm above median advocacy group: only 39%.</div>
 
 ---
 layout: two-cols-title
