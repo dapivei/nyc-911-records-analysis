@@ -327,7 +327,7 @@ def bootstrap_ranks(iv: pd.DataFrame, metric: str = "betweenness"):
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.invert_xaxis()
     _style(ax)
-    ax.set_xlabel(f"{metric} rank among 1,656 organizations (log; right = higher)")
+    ax.set_xlabel(f"{metric} rank among all organizations in the network (log; right = higher)")
     ax.legend(handles=_legend_handles(other_label=None)[:-1], frameon=False, fontsize=8, loc="upper center",
               bbox_to_anchor=(0.45, 1.0))
     ax.set_title(f"Document bootstrap: 95% interval of each hypothesis organization's {metric} rank",
@@ -347,7 +347,7 @@ RELAY_ROWS = ["NYC Board of Education", "NYPD", "NYC Dept. of Sanitation", "FDNY
 RELAY_ANCHORS = ["NYC Dept. of Environmental Protection", "U.S. EPA", "NYC Dept. of Health and Mental Hygiene"]
 RELAY_BLUES = matplotlib.colors.LinearSegmentedColormap.from_list("relay", ["#cfe2f7", "#7fb1ea", "#2a78d6", "#123f80"])
 PHASES = [("2001-09", "2001-09", "First weeks"), ("2001-10", "2001-11", "Fall 2001"),
-          ("2001-12", "2002-12", "Clean-up and testing: one long phase, fewer connectors over time")]  # = temporal.data_phases(k=3)
+          ("2001-12", "2002-12", "Clean-up and testing: one long phase, fewer organizations above the null over time")]  # = temporal.data_phases(k=3)
 EVENTS = [("2002-05", "May 8: EPA–City indoor\nclean-up plan"), ("2002-09", "Sep: clean-up contracts\n(ATC monitoring)"),
           ("2002-12", "Dec 28: sign-up\ncloses")]
 
@@ -415,7 +415,7 @@ def relay_chart(tm: pd.DataFrame, names: list[str], anchors: list[str], min_page
     counts = allsig.groupby("month").size().reindex(months, fill_value=0)
     for j, c in enumerate(counts):
         ax.text(j + 0.5, -0.35, str(c), ha="center", va="center", fontsize=9, color=INK, weight="bold")
-    ax.text(-0.15, -0.5, "how many organizations\n(of all, not just rows below)\nconnected beyond volume", ha="right",
+    ax.text(-0.15, -0.5, "how many organizations\n(of all, not just rows below)\nabove that month's null", ha="right",
             va="center", fontsize=7.5, color=INK2)
     cax = fig.add_axes([0.80, 0.035, 0.15, 0.018])
     cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=norm, cmap=RELAY_BLUES), cax=cax, orientation="horizontal",
@@ -423,13 +423,13 @@ def relay_chart(tm: pd.DataFrame, names: list[str], anchors: list[str], min_page
     cb.ax.set_xticklabels(["1×", "2×", "4×", "8×", "16×+"], fontsize=7, color=INK2)
     cb.outline.set_visible(False)
     cb.ax.set_title("betweenness vs. expected from volume", fontsize=7.5, color=INK2, loc="left")
-    fig.suptitle("Many organizations connected the response in fall 2001; by late 2002 almost none did beyond DEP and EPA",
+    fig.suptitle("Many organizations were above their month's null model in fall 2001; by late 2002 almost none were",
                  x=0.01, ha="left", y=0.995, fontsize=12, color=INK)
     _footer(fig, f"Blue = that month the organization was named on ≥ {min_pages} pages and its betweenness beat ≥ {q:.0%} "
                  f"of {settings.TEMPORAL_NULL_SAMPLES} frequency-preserving null networks; darker = further above expectation. "
                  "Gray = named, but not reliably above expectation. Blank = not named. Bold numbers = count of ALL organizations "
                  "meeting the blue criterion that month. Rows ordered by the first blue month. Phase boundaries: optimal "
-                 "split of the months into 3 contiguous phases by which organizations connect beyond volume (phase names "
+                 "split of the months into 3 contiguous phases by which organizations lie above the monthly null (phase names "
                  "are ours). Event dates from EPA press releases. Documents dated to the day or month only.")
     fig.subplots_adjust(left=0.16, right=0.97, top=0.93, bottom=0.12)
     return _save(fig, "fig6_monthly_relay.png")
@@ -542,8 +542,7 @@ def whose_files(share: pd.DataFrame, baseline: float):
     fig.suptitle("Almost everyone is seen through DEP's files; the coordinators are the exception",
                  x=0.01, ha="left", y=0.99, fontsize=12, color=INK)
     _footer(fig, "Pages naming each organization, by the agency whose files the document came from (`documents.agency`). "
-                 "Without DEP's files the network keeps 1,773 of 11,227 edges and its largest component falls from 91% to "
-                 "29% of organizations.")
+                 "The dashed line is the share for all pages that name an organization.")
     fig.tight_layout(rect=(0, 0.05, 1, 0.92))
     return _save(fig, "fig9_whose_files.png")
 
@@ -674,7 +673,7 @@ def backbone_blocks(G: nx.Graph, membership: pd.DataFrame, info: pd.DataFrame, a
         fontsize=9.5, color=INK2, va="top")
     note = (" " + unstable_note) if unstable_note else ""
     _footer(fig, "Validated backbone: a tie is kept only if two organizations share more pages than chance predicts "
-                 "(hypergeometric test, Bonferroni over all pairs, α = 0.01; 2,382 of 11,227 ties). Blocks = the six largest "
+                 f"(hypergeometric test, Bonferroni over all pairs, α = 0.01; {G.number_of_edges():,} validated ties). Blocks = the six largest "
                  "consensus communities over 100 Louvain runs (modularity 0.60); 'stable' = share of runs in which two "
                  "members of the block share a block. 'titles' = the most distinctive words in the titles of the block's "
                  "documents, which back the block names. Members appear on the same documents, which does not mean they "

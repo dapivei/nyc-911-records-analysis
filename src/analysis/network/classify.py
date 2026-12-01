@@ -97,6 +97,44 @@ COMPANY_MERGES = {
     "j-c-broderick-and-associates": "c-broderick-and-associates",
     # NYC Economic Development Corp.
     "nyc-economic-development": "new-york-city-economic-development",
+    # --- OCR variants of frequently named organizations (second check) ---
+    # Candidates came from string similarity among the top 50 organizations by pages and by
+    # betweenness (agencies and names with a short distinctive part were not matched). A pair is
+    # merged only when page text confirms the same organization: same address, phone, accreditation
+    # number, letterhead, report footer or form field. Similar names without such evidence are kept apart.
+    # RJ Lee Group: 350 Hochberg Road, Monroeville; NVLAP 101208 / ELAP 10844
+    **{v: "rj-lee-group" for v in (
+        "leegroup", "rj-lee-croup", "rj-let-group", "rd-lee-group", "rj-lae-group", "rj-leegrowp",
+        "rj-les-group", "rjlee-group", "ri-lee-croup", "if-rj-let-group", "if-pj-lee-group")},
+    # Ambient Group: its report footer and signature block (Ambient Labs Inc. is a separate lab, not merged)
+    **{v: "ambient-group" for v in ("amblent-group", "ambiant-group", "ambienl-group", "of-ambient-group")},
+    # Pace Analytical Services: its report footer and Minneapolis address (PSC Analytical is a different lab)
+    **{v: "pace-analytical-services" for v in (
+        "paca-analytical-services", "pacs-analytical-services", "paco-analytical-services", "paca-analytical")},
+    "psc-analytical": "psc-analytical-services",                  # same fax header / order letter
+    # Athenica Environmental Services: same NVLAP 101958 / ELAP 10955; form field "Name"
+    **{v: "athenica-environmental-services" for v in (
+        "alhenica-environmental-services", "athcnica-environmental-services", "name-athenica-environmental-services")},
+    # ATC Associates: 104 East 25th Street, (212) 353-8280; its report footer, ELAP 10879, form field "Name"
+    **{v: "atc-associates" for v in (
+        "atc-assodates", "atc-assoaates", "atc-assooates", "atc-asscoates", "atc-asscaates", "atc-associato",
+        "sy-atc-associates", "alt-associates", "name-atc-associates", "ic-associates", "i-c-associates",
+        "a-b-c-associates", "al-c-associates", "aw-associates")},
+    # EMSL Analytical: 208 Stonehenge Lane, Carle Place / 307 West 38th Street; EMSL fax header
+    **{v: "emsl-analytical" for v in (
+        "msl-analytical", "sl-analytical", "eivisl-analytical", "ewisl-analytical", "eafsl-analytical",
+        "jemsl-analytical", "lmsl-analytical", "isl-analytical", "emsl-analytical-laboratory")},
+    # Testwell Laboratories: its report footer
+    **{v: "testwell-laboratory" for v in ("testweli-laboratories", "testweil-laboratories", "testwel-laboratories")},
+    # Riverpoint: 7 Hillside Avenue, New Rochelle; "Riveipoint, Inc. ('Riverpoint')"
+    **{v: "riverpoint" for v in ("riverpoinl", "riverpoiht", "riveipoint", "riverpolnt")},
+    # GCI Environmental Advisory: (212) 986-9460, GCI letterhead
+    **{v: "gci-environmental-advisory" for v in ("cl-environmental-advisory", "ci-environmental-advisory")},
+    "name-jlc-environmental-consultants": "jlc-environmental-consultants",   # form field "Name"
+    "warren-sc-panzer-engineers": "warren-and-panzer-engineers",           # 228 East 45th Street
+    "ambassador": "ambassador-construction",            # "Ambassador Co. proposals ... Ambassador Construction"
+    "arabassador-construction": "ambassador-construction",                 # contact list, same phone
+    "master-works-development": "masterworks-development",                 # spacing only
 }
 
 # extracted "companies" that are not organizations (job titles, phrases, form labels)
@@ -125,6 +163,7 @@ ARTIFACT_IDS = {
     "report": "word 'Report' + Co.",
     "send": "word 'Send' + Co.",
     "less-landlord-s-construction": "phrase from a lease clause",
+    "civil-engineering": "discipline name (degrees, job ads, ASCE citations), not an organization",
 }
 
 # words that carry no identity on their own; a company name made only of these is generic
@@ -198,6 +237,10 @@ MANUAL_GROUPS = {
     "ambassador-construction": ("consultant_contractor_lab", "construction contractor"),
     "liberty-mutual-insurance": ("other_unknown", "insurer"),
     "tsi": ("other_unknown", "instrument manufacturer (TSI Inc.)"),
+    "costar-realty-information": ("other_unknown", "CoStar: commercial real-estate data company, "
+                                                   "not an owner, developer or manager"),
+    "coslar-realty-information": ("other_unknown", "same name as CoStar Realty Information (likely OCR); "
+                                                   "a data company, not an owner, developer or manager"),
     "air-conditioning-engineers": ("other_unknown", "fragment of ASHRAE (standards body), cited in IAQ reports; "
                                                     "found in the manual page check"),
     "rae-systems": ("other_unknown", "instrument manufacturer"),

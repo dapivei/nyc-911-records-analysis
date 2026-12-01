@@ -93,8 +93,8 @@ color: white
 <div v-click class="rq-card border-sky-500">
 <div class="rq-tag bg-sky-600">RQ1 · Network</div>
 
-### Who held the response together?
-Which organizations connected the different parts of the response, and when did that change?
+### Who connected the recorded response?
+Which organizations are named across the different parts of the record beyond their paperwork volume, and when did that change?
 
 <div class="rq-h"><b>H1</b> Regulators and real-estate firms are more central than advocacy groups.</div>
 <div class="status done">✓ Done</div>
@@ -123,6 +123,7 @@ Did internal language about risk and liability move ahead of what the public was
 
 <!--
 1:50–2:25. Read the three questions only. RQ2 and RQ3 are being finished by teammates; we show what is ready for them at the end.
+TODO(RQ2 and RQ3 owners): the "In progress" badges are out of date (docs/spatial_analysis_report.md and docs/04.language_analysis_report.md are on main). Update the status and, if needed, the H2/H3 wording.
 -->
 
 ---
@@ -243,7 +244,7 @@ layout: section
 color: amber
 ---
 
-# 2 · RQ1: Who held the response together?
+# 2 · RQ1: Who connected the recorded response?
 
 A network of organizations named on the same pages
 
@@ -260,9 +261,9 @@ color: white
 :: left ::
 
 <div class="text-[15px] leading-snug space-y-3 mt-1">
-<div v-click><b>Tie</b> = two organizations named on the <b>same page</b>.<br><span class="opacity-70">1,652 organizations · 18,998 documents</span></div>
+<div v-click><b>Tie</b> = two organizations named on the <b>same page</b>.<br><span class="opacity-70">1,591 organizations · 18,998 documents</span></div>
 <div v-click class="trap"><b>The trap.</b> An organization named on many pages is linked to almost everyone, whatever its role. A naive network ranks <b>paperwork</b>, not <b>position</b>.</div>
-<div v-click><b>The fix.</b> Compare each organization with <b>100 random networks</b> that keep every page count and shuffle who appears with whom.<br><span class="opacity-70">+ validated ties, consensus blocks, bootstrap, one network per month</span></div>
+<div v-click><b>Our check.</b> Compare each organization with <b>100 random networks</b> that keep every page count and shuffle who appears with whom.<br><span class="opacity-70">+ validated ties, consensus blocks, bootstrap, one network per month</span></div>
 <div v-click class="new-tag">New for this archive: separating <b>position</b> from <b>paperwork volume</b>, month by month.</div>
 </div>
 
@@ -289,8 +290,8 @@ color: white
 <BeyondVolume />
 
 <div class="grid grid-cols-2 gap-3 mt-1 text-[14px] leading-snug">
-<div v-click class="mini-card mini-accent"><b>City regulators 98 → 37</b> (median percentile) once volume is fixed. DEP, EPA and the Health Department top the raw ranking because <b>the record is mostly theirs</b>: 79% of pages naming an organization come from DEP’s files.</div>
-<div v-click class="mini-card">Who connects <b>beyond</b> their volume: <b>coordinators</b> (Port Authority, Mayor’s Office, FDNY), a utility and testing labs.</div>
+<div v-click class="mini-card mini-accent"><b>City regulators 98 → 35</b> (median betweenness percentile) relative to the global null model. DEP (Environmental Protection), EPA and DOHMH (Health) top the raw ranking, and <b>the record is mostly theirs</b>: 79% of pages naming an organization (62% of documents) come from DEP’s files.</div>
+<div v-click class="mini-card">Above what the global model <b>expects</b> from volume: <b>coordinators</b> (Port Authority, Mayor’s Office, FDNY), a utility and some testing firms. Shuffling within each archive shrinks the coordinators’ excess. As groups, neither regulators nor advocacy groups are clearly above expectation (global 1.16× vs 1.38×; within each archive 0.99× vs 1.06×).</div>
 </div>
 
 <!--
@@ -311,8 +312,8 @@ color: white
 <ConnectorsByMonth class="mx-auto" />
 
 <div class="grid grid-cols-3 gap-3 mt-2 text-[14px] leading-snug">
-<div v-click class="mini-card mini-accent"><b>13 → 1</b> organizations a month connecting the response beyond their paperwork volume, Sep 2001 → Dec 2002.</div>
-<div v-click class="mini-card">The main break, at the <b>end of 2001</b>, is found by the data, not by us: the hand-off from emergency to clean-up.</div>
+<div v-click class="mini-card mini-accent"><b>12 → 0</b> organizations a month above that month’s null model, Sep 2001 → Dec 2002.</div>
+<div v-click class="mini-card">The main break, at the <b>end of 2001</b>, is found by the data, not by us. It coincides with the hand-off from emergency to clean-up. This is a change in the record, not proof that cooperation fell.</div>
 <div v-click class="mini-card">The Law Department moves toward the center through <b>contract paperwork</b>, not litigation.</div>
 </div>
 
@@ -333,23 +334,23 @@ color: white
 :: left ::
 
 <div class="grid grid-cols-3 gap-2 text-[12.5px] leading-tight mt-1">
-<div class="blk"><b>Air monitoring</b><br>NIOSH, OSHA<div class="blk-n">49 orgs · 7 ties to hub</div></div>
-<div class="blk"><b>EPA + sampling labs</b><br>EPA, FEMA, labs<div class="blk-n">56 orgs · 21 ties to hub</div></div>
+<div class="blk"><b>Air monitoring</b><br>NIOSH, OSHA<div class="blk-n">46 orgs · 7 ties to hub</div></div>
+<div class="blk"><b>EPA + sampling labs</b><br>EPA, FEMA, labs<div class="blk-n">52 orgs · 21 ties to hub</div></div>
 <div class="blk"><b>Asbestos abatement</b><br>removal contractors<div class="blk-n">25 orgs · 13 ties to hub</div></div>
-<div class="blk"><b>Building owners</b><br>exterior clean-up program<div class="blk-n">199 orgs · 20 ties to hub</div></div>
-<div class="blk blk-hub"><b>City / state public health</b><br>DEP, Health Dept., Buildings, NYS Health<div class="blk-n">hub: 70 of 114 ties between blocks</div></div>
+<div class="blk"><b>Building owners</b><br>exterior clean-up program<div class="blk-n">199 orgs · 21 ties to hub</div></div>
+<div class="blk blk-hub"><b>City / state public health</b><br>DEP, Health Dept., Buildings, NYS Health<div class="blk-n">hub: 71 of 115 ties between blocks</div></div>
 <div class="blk"><b>WTC site operations</b><br>OEM, Mayor, DCAS, FDNY<div class="blk-n">48 orgs · 9 ties to hub</div></div>
 <div></div>
 <div class="blk blk-adv"><b>Advocacy groups</b><br>9/11 Env. Action, NRDC, Am. Lung Assn., NYCOSH<div class="blk-n">0 ties beyond chance</div></div>
 <div></div>
 </div>
-<div class="caption mt-1">Blocks of the validated network: ties kept only if more frequent than chance; 100 consensus runs.</div>
+<div class="caption mt-1">Blocks of the validated network: ties kept only if more frequent than chance; 100 consensus runs. NIOSH / OSHA: federal workplace-safety agencies · FEMA: Federal Emergency Management Agency · OEM: NYC Office of Emergency Management · DCAS: NYC Dept. of Citywide Administrative Services · NYS: New York State.</div>
 
 :: right ::
 
 <div class="space-y-4 mt-6 text-[15px] leading-snug">
 <div v-click>Five working blocks, joined mainly through a sixth: <b>city and state public health</b>.</div>
-<div v-click class="big-shift"><span class="text-emerald-700">Advocacy groups</span><br><span class="shift-n">0 ties</span><br><span class="opacity-70 text-[13px]">beyond chance (strict test); 13–38 per city regulator</span></div>
+<div v-click class="big-shift"><span class="text-emerald-700">Advocacy groups</span><br><span class="shift-n">0 ties</span><br><span class="opacity-70 text-[13px]">beyond chance (strict test); 9–23 per city regulator. Present in the text; not a measure of their real importance.</span></div>
 <div v-click class="takeaway"><b>H1:</b> the regulators’ lead is real but mostly volume; the real-estate claim is not supported; advocacy groups sit at the edge.</div>
 </div>
 
@@ -402,6 +403,7 @@ color: white
 
 <!--
 8:25–8:55. Teammates' analysis. Replace the dashed box with the main map or result when ready.
+TODO(RQ2 owner): replace the "Results" placeholder with the main finding from docs/spatial_analysis_report.md; the RQ1 integration does not write RQ2 conclusions.
 -->
 
 ---
@@ -440,6 +442,7 @@ color: white
 
 <!--
 8:55–9:25. Teammates' analysis. Asbestos and its fiber types are the most common contaminant tags in the archive (44% of pages carry a tag).
+TODO(RQ3 owner): replace the "Results" placeholder with the main finding from docs/04.language_analysis_report.md; the "no document-type label yet" note may also be out of date.
 -->
 
 ---
@@ -458,8 +461,9 @@ color: white
 <div class="text-[15px] font-bold text-sky-700 mb-2">What we learned</div>
 <div class="space-y-2 text-[15px] leading-snug">
 <div v-click class="learn">The archive needed <b>cleaning before counting</b>: its dates alone invent events.</div>
-<div v-click class="learn">The response was held together by <b>many organizations in fall 2001</b>, and by very few in 2002.</div>
-<div v-click class="learn">Raw centrality mostly measures <b>whose paperwork</b> was released.</div>
+<div v-click class="learn"><b>Many organizations</b> lay above the null model <b>in fall 2001</b>, and very few in 2002.</div>
+<div v-click class="learn">Raw centrality mostly tracks <b>how often</b> an organization is named, in a record that is mostly DEP’s files.</div>
+<div v-click class="learn">Across all three analyses, counts from the archive (mentions, legal words, testing pages) must be read with <b>what the documents are, whose files they come from and what they cover</b>.</div>
 </div>
 </div>
 <div>
@@ -472,7 +476,7 @@ color: white
 </div>
 </div>
 
-<div v-click class="mt-5 text-center text-[17px] font-light">Recovery needs an owner as clear as the emergency, and the public needs a seat in the record.</div>
+<div v-click class="mt-5 text-center text-[17px] font-light">A question for policy, not a finding: should recovery have an owner as clear as the emergency, and the public a seat in the record?</div>
 
 <!--
 9:25–9:50. Three things we learned, three limits. End on the policy line from the network report.
@@ -525,14 +529,14 @@ color: white
 :: left ::
 
 <img src="@figures/network/fig7_bootstrap_betweenness_ranks.png" class="fig h-[340px] mx-auto" alt="Bootstrap intervals of betweenness rank" />
-<div class="caption">100 document bootstraps: DEP (rank 1) and DOHMH (rank 3) never move.</div>
+<div class="caption">100 document bootstraps: DEP is rank 1 in every resample, DOHMH rank 3–4.</div>
 
 :: right ::
 
 <img src="@figures/network/fig5_observed_vs_null.png" class="fig mt-6" alt="Observed vs expected centrality" />
 <div class="caption">Observed vs. expected centrality from 100 frequency-preserving null networks.</div>
 
-<div class="takeaway mt-4 text-[13px]">“Every regulator above every advocacy group”: 100% of resamples on degree, 95% on betweenness. “All real-estate firms above advocacy”: only 39%.</div>
+<div class="takeaway mt-4 text-[13px]">“Every regulator above every advocacy group”: 100% of resamples on degree, 94% on betweenness. “All real-estate firms above advocacy”: only 39%.</div>
 
 ---
 layout: two-cols-title

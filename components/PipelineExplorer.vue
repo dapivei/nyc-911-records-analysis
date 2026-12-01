@@ -41,7 +41,7 @@ const STAGES = [
   { id: 'analysis', step: '2', name: 'Analyses', where: 'outputs/', color: '#eb6834',
     does: 'RQ1 network is done; spatial testing (RQ2) and the language of liability (RQ3) build on the same tables.',
     modules: ['build', 'metrics', 'nullmodel', 'backbone', 'bootstrap', 'temporal'],
-    stats: [['1,652', 'organizations'], ['100', 'random networks per test'], ['16', 'monthly networks']],
+    stats: [['1,591', 'organizations'], ['100', 'random networks per test'], ['16', 'monthly networks']],
     choices: ['position separated from paperwork volume', 'fixed seeds; random samples saved so reruns are fast'] },
 ]
 const sel = ref('text')

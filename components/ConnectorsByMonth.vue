@@ -1,5 +1,5 @@
 <script setup>
-// Organizations that connected the response beyond their paperwork volume, month by month.
+// Organizations above each month's null model (more central than their paperwork volume predicts), month by month.
 // Hover a month to preview it, click to keep it. Data: outputs/figures/slides/connectors_by_month.json
 import { computed, ref } from 'vue'
 import months from '@figures/slides/connectors_by_month.json'
@@ -48,7 +48,7 @@ function tickLabel(m, i) {
 
     <div class="panel">
       <div class="panel-h"><b>{{ shown.label }}</b> · {{ shown.count }} organization{{ shown.count === 1 ? '' : 's' }}</div>
-      <div class="panel-s">connected beyond their paperwork volume (× = betweenness vs. expected)</div>
+      <div class="panel-s">above that month’s null model (× = betweenness vs. expected)</div>
       <div v-for="o in shown.orgs.slice(0, MAX_ROWS)" :key="o.name" class="row">
         <span class="dot" :style="{ background: KIND_COLOR[o.kind] }" />
         <span class="nm" :title="o.kind">{{ o.name }}</span>

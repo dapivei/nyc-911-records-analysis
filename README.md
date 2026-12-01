@@ -10,7 +10,7 @@ In September 2026, New York City released the records of its environmental respo
 The release came after years of demands from first responders, elected officials and families, and with the settlement of two lawsuits brought by the advocacy group 9/11 Health Watch.[^1] It includes the "68 boxes" of Department of Environmental Protection files.[^1] It also came at a time when more people had died from 9/11-related illnesses than were killed on the day itself.[^3]
 
 News coverage has focused on single documents, such as the Harding memo on possible lawsuits against the City.[^2] But the central questions about the response can't be answered from any one document:
-* **Who held the response together?** Which organizations connected the different parts of the response, and when did that change? (RQ1)
+* **Who connected the recorded response?** Which organizations are named across the different parts of the record beyond their paperwork volume, and when did that change? (RQ1)
 * **Where did testing go?** Which buildings were tested, and how soon? (RQ2)
 * **What were officials worried about?** Did internal language about risk and liability move ahead of what the public was told? (language analysis)
 
@@ -20,7 +20,7 @@ Answering them takes the whole archive, cleaned and linked. Reading it as data a
 
 | | Question | Main finding | Status |
 | --- | --- | --- | --- |
-| **RQ1** Network | How were organizations positioned relative to each other in the response, and how did that change over time? | The organizations that look central are mostly the ones with the most paperwork. Holding that volume fixed, coordinators such as the Port Authority, the Mayor's Office and FDNY connected the response: many organizations did so in fall 2001, very few in 2002, and advocacy groups were barely tied in at all. | **Done**: [report](docs/02.network_analysis_report.md) |
+| **RQ1** Network | How were organizations positioned relative to each other in the response, and how did that change over time? | The organizations that look central are mostly the ones with the most paperwork. Relative to a null model that holds that volume fixed, coordinators such as the Port Authority, the Mayor's Office and FDNY (Fire Department) are more central than expected; many organizations are above the model in fall 2001, very few in 2002, and advocacy groups are barely tied in at all. Co-occurrence on a page, not proven communication. | **Done**: [report](docs/02.network_analysis_report.md) |
 | **RQ2** Spatial equity | How were Lower Manhattan buildings and blocks prioritized for testing? | Not yet: tests whether commercial hubs were tested earlier than residential zones. | In progress: `src/analysis/spatial/` |
 | **Language analysis** | How did administrative "liability anxiety" evolve compared with public messaging? | When legal attention rose in the City's internal documents in 2002, public reassurance did not increase but declined, as the City moved from saying the air was safe to cleaning buildings and homes. Internal documents mention legal matters about 2.7 times as often as public ones, but public health statements did not sound more reassuring than internal ones. | **Done**: [report](docs/04.language_analysis_report.md) |
 
@@ -32,16 +32,16 @@ Answering them takes the whole archive, cleaned and linked. Reading it as data a
 * **The site's dates create false history.** The site dates each document by the earliest date anywhere in its text, which is often a lab-method date printed on every sheet. Checking dates against document titles fills in 6,638 missing dates, replaces 2,670 wrong ones and flags 1,270 conflicts.
 * **Only 65% of pages are usable prose.** 57% of the documents that have pages carry a litigation stamp, which shows why they were released.
 
-**RQ1: who held the response together**
-* **The raw center of the network is mostly paperwork volume.** DEP, EPA and the Health Department rank highest, but they are also named on the most pages. Once each organization's page count is held fixed, the municipal regulators fall from the 98th to the 37th percentile on betweenness. The organizations that connect the response beyond their volume are coordinators (Port Authority, Mayor's Office, FDNY), a utility and testing labs.
-* **Many organizations connected the response in fall 2001, very few in 2002.** There were 13 such organizations in September 2001 and 1–4 per month in late 2002. The main break is at the end of 2001.
-* **The affected public is largely missing from the record.** The four advocacy groups found in the archive have no tie to any organization beyond chance under a strict test.
+**RQ1: who connected the recorded response**
+* **The raw center of the network is mostly paperwork volume.** DEP (NYC Department of Environmental Protection), EPA (U.S. Environmental Protection Agency) and DOHMH (NYC Department of Health and Mental Hygiene) rank highest, but they are also named on the most pages. Relative to a null model that holds each organization's page count fixed, the municipal regulators fall from the 98th to the 35th percentile on betweenness. The organizations above this global model's expectation are coordinators (Port Authority, Mayor's Office, FDNY), a utility and some testing firms. When the model also holds fixed whose files each mention comes from, the coordinators' excess shrinks. Under neither model are regulators or advocacy groups, as groups, clearly above expectation.
+* **Many organizations are above the monthly null model in fall 2001, very few in 2002.** There were 12 such organizations in September 2001 and 0–4 per month in September–December 2002. The main break is at the end of 2001. This describes the record, not a measured decline in cooperation.
+* **Advocacy groups appear in the record but are barely tied in.** The four advocacy groups found in the archive have no tie to any organization beyond chance under a strict test (each city regulator has 9–23). This describes their place in the official record, not their importance in practice.
 * **Hypothesis 1** (regulators and real-estate firms are more central than advocacy groups), in short:
-  * The regulators' lead over advocacy groups is real but mostly volume.
+  * The regulators' raw lead over advocacy groups is real but largely tracks how often they are named.
   * The real-estate part is not supported as a statement about influence.
   * The advocacy groups are at the edge of the network: barely connected, rather than merely low-ranked.
 
-![Organizations that connected the response beyond their paperwork volume, month by month](outputs/figures/network/fig6_monthly_relay.png)
+![Organizations above each month's null model, month by month](outputs/figures/network/fig6_monthly_relay.png)
 
 **Language analysis: how the City talked about legal and health risk**
 * **When legal attention rose in the City's internal documents, public reassurance did not increase but declined.** Legal attention rose in 2002. Reassuring phrases ("below the level of concern", "no health risk") nearly disappeared from public documents by mid-2002, as the City moved from saying the air was safe to cleaning buildings and homes. About 70% of internal legal words in 2002 were about the contracts and licenses for that cleanup.
