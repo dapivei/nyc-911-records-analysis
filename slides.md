@@ -4,6 +4,7 @@ title: 'After the Dust · Reading NYC’s 9/11 records as data'
 layout: cover
 color: black
 routerMode: hash
+colorSchema: light
 transition: slide-left
 mdc: true
 ---
@@ -250,112 +251,93 @@ A network of organizations named on the same pages
 
 ---
 layout: two-cols-title
-columns: is-5
+columns: is-6
 color: white
 ---
 
 :: title ::
 
-# A network from shared pages, and its trap
+# Who appears central in the records?
 
 :: left ::
 
-<div class="text-[15px] leading-snug space-y-3 mt-1">
-<div v-click><b>Tie</b> = two organizations named on the <b>same page</b>.<br><span class="opacity-70">1,591 organizations · 18,998 documents</span></div>
-<div v-click class="trap"><b>The trap.</b> An organization named on many pages is linked to almost everyone, whatever its role. A naive network ranks <b>paperwork</b>, not <b>position</b>.</div>
-<div v-click><b>Our check.</b> Compare each organization with <b>100 random networks</b> that keep every page count and shuffle who appears with whom.<br><span class="opacity-70">+ validated ties, consensus blocks, bootstrap, one network per month</span></div>
-<div v-click class="new-tag">New for this archive: separating <b>position</b> from <b>paperwork volume</b>, month by month.</div>
-</div>
+<img src="@figures/slides/s_pages_vs_ties.png" class="fig h-[330px] mx-auto" alt="Pages naming each organization vs organizations it is tied to" />
+<div class="caption">Each dot is one organization. More pages → more ties.</div>
 
 :: right ::
 
-<PagesVsTies class="mt-1" />
-<div class="caption">Organizations named on more pages tend to have more ties (Spearman ρ = 0.44).</div>
-
-<!--
-6:00–6:35. This is the methodological heart: "position beyond volume" = observed centrality divided by what the random networks give for the same page count.
--->
-
----
-layout: top-title
-color: white
----
-
-:: title ::
-
-# The raw center is mostly paperwork
-
-:: content ::
-
-<BeyondVolume />
-
-<div class="grid grid-cols-2 gap-3 mt-1 text-[14px] leading-snug">
-<div v-click class="mini-card mini-accent"><b>City regulators 98 → 35</b> (median betweenness percentile) relative to the global null model. DEP (Environmental Protection), EPA and DOHMH (Health) top the raw ranking, and <b>the record is mostly theirs</b>: 79% of pages naming an organization (62% of documents) come from DEP’s files.</div>
-<div v-click class="mini-card">Above what the global model <b>expects</b> from volume: <b>coordinators</b> (Port Authority, Mayor’s Office, FDNY), a utility and some testing firms. Shuffling within each archive shrinks the coordinators’ excess. As groups, neither regulators nor advocacy groups are clearly above expectation (global 1.16× vs 1.38×; within each archive 0.99× vs 1.06×).</div>
+<div class="text-[17px] leading-snug space-y-3 mt-1">
+<div>Two organizations named on the <b>same page</b> = one tie.<br><span class="text-[14px] text-[#52514e]">1,591 organizations · 18,998 documents. Same page ≠ working together.</span></div>
+<div v-click class="stat"><div class="stat-l">Highest-ranked in the raw network</div><div class="stat-n">DEP · EPA · DOHMH</div><div class="stat-l">EPA is federal; the city regulators are DEP, DOHMH, DOB and HPD.</div></div>
+<div v-click class="stat stat-warn"><div class="stat-n">But…</div><div class="stat-l">they are also the organizations <b>named most often</b>. A high rank can simply mean more paperwork.</div></div>
 </div>
 
 <!--
-6:35–7:10. Interactive: hover a line for one organization; the chips switch groups on and off; the search box answers “where is X?”. Blue lines (regulators) fall; coordinators stay high.
--->
-
----
-layout: top-title
-color: white
----
-
-:: title ::
-
-# Many connectors in fall 2001, very few in 2002
-
-:: content ::
-
-<ConnectorsByMonth class="mx-auto" />
-
-<div class="grid grid-cols-3 gap-3 mt-2 text-[14px] leading-snug">
-<div v-click class="mini-card mini-accent"><b>12 → 0</b> organizations a month above that month’s null model, Sep 2001 → Dec 2002.</div>
-<div v-click class="mini-card">The main break, at the <b>end of 2001</b>, is found by the data, not by us. It coincides with the hand-off from emergency to clean-up. This is a change in the record, not proof that cooperation fell.</div>
-<div v-click class="mini-card">The Law Department moves toward the center through <b>contract paperwork</b>, not litigation.</div>
-</div>
-
-<!--
-7:10–7:50. Interactive: hover a month to list the organizations; click Sep 2001, then Dec 2002. A month counts an organization when it is named on 20+ pages and beats 95% of that month’s random networks.
+6:00–6:45 (about 45 s).
+We first asked which organizations look central. Two organizations are tied when they are named on the same page. That is co-occurrence in the archive, not communication.
+DEP, EPA and DOHMH rank highest. Careful with the word "regulators": EPA is a federal agency; our city-regulator group is DEP, DOHMH, DOB and HPD.
+But look at the chart: the more pages an organization is named on, the more organizations it is tied to (Spearman 0.44). A high rank can simply mean a lot of paperwork.
 -->
 
 ---
 layout: two-cols-title
-columns: is-8
+columns: is-6
 color: white
 ---
 
 :: title ::
 
-# Functional blocks, and an empty seat for the public
+# How much does mention frequency explain?
 
 :: left ::
 
-<div class="grid grid-cols-3 gap-2 text-[12.5px] leading-tight mt-1">
-<div class="blk"><b>Air monitoring</b><br>NIOSH, OSHA<div class="blk-n">46 orgs · 7 ties to hub</div></div>
-<div class="blk"><b>EPA + sampling labs</b><br>EPA, FEMA, labs<div class="blk-n">52 orgs · 21 ties to hub</div></div>
-<div class="blk"><b>Asbestos abatement</b><br>removal contractors<div class="blk-n">25 orgs · 13 ties to hub</div></div>
-<div class="blk"><b>Building owners</b><br>exterior clean-up program<div class="blk-n">199 orgs · 21 ties to hub</div></div>
-<div class="blk blk-hub"><b>City / state public health</b><br>DEP, Health Dept., Buildings, NYS Health<div class="blk-n">hub: 71 of 115 ties between blocks</div></div>
-<div class="blk"><b>WTC site operations</b><br>OEM, Mayor, DCAS, FDNY<div class="blk-n">48 orgs · 9 ties to hub</div></div>
-<div></div>
-<div class="blk blk-adv"><b>Advocacy groups</b><br>9/11 Env. Action, NRDC, Am. Lung Assn., NYCOSH<div class="blk-n">0 ties beyond chance</div></div>
-<div></div>
-</div>
-<div class="caption mt-1">Blocks of the validated network: ties kept only if more frequent than chance; 100 consensus runs. NIOSH / OSHA: federal workplace-safety agencies · FEMA: Federal Emergency Management Agency · OEM: NYC Office of Emergency Management · DCAS: NYC Dept. of Citywide Administrative Services · NYS: New York State.</div>
+<img src="@figures/slides/s_raw_vs_beyond_volume.png" class="fig h-[330px] mx-auto" alt="Betweenness percentile before and after holding mention frequency fixed" />
+<div class="caption">Raw rank vs rank once mention frequency is held fixed (global model).</div>
 
 :: right ::
 
-<div class="space-y-4 mt-6 text-[15px] leading-snug">
-<div v-click>Five working blocks, joined mainly through a sixth: <b>city and state public health</b>.</div>
-<div v-click class="big-shift"><span class="text-emerald-700">Advocacy groups</span><br><span class="shift-n">0 ties</span><br><span class="opacity-70 text-[13px]">beyond chance (strict test); 9–23 per city regulator. Present in the text; not a measure of their real importance.</span></div>
-<div v-click class="takeaway"><b>H1:</b> the regulators’ lead is real but mostly volume; the real-estate claim is not supported; advocacy groups sit at the edge.</div>
+<div class="text-[16px] leading-snug space-y-3 mt-1">
+<div class="mini-card"><b>Our check:</b> keep how often each organization is named, shuffle who appears with whom (100 random networks).</div>
+<div v-click class="stat"><div class="stat-n">98 → 35</div><div class="stat-l">city regulators’ median rank drops</div></div>
+<div v-click class="stat stat-warn"><div class="stat-n">Coordinators</div><div class="stat-l">Port Authority, Mayor’s Office and FDNY stay high</div></div>
+<div v-click class="text-[14px] text-[#52514e]">Shuffling only within each agency’s own files, their lead shrinks too.</div>
 </div>
 
 <!--
-7:50–8:25. Ties here are only those more frequent than chance. The affected public is largely missing from the City's own record.
+6:45–7:40 (about 55 s).
+We keep every organization's page count fixed and shuffle who appears with whom, 100 times. This global model shows how central an organization would be from volume alone.
+On the chart, the blue lines are city regulators: their median rank falls from the 98th to the 35th percentile. A high raw rank is not the same as being more connected than the model expects.
+Who stands out instead? Coordinators: the Port Authority, the Mayor's Office and FDNY.
+Then a second model shuffles only within each agency's own files; 79% of organization pages come from DEP's files. Under that model the coordinators' lead shrinks, because much of it comes from being named across several agencies' files.
+As groups, neither the regulators nor the advocacy groups are clearly above expectation under either model.
+-->
+
+---
+layout: top-title
+color: white
+---
+
+:: title ::
+
+# How did the recorded network change?
+
+:: content ::
+
+<img src="@figures/slides/s_connectors_per_month.png" class="fig h-[255px] mx-auto" alt="Organizations above each month's random model, September 2001 to December 2002" />
+<div class="caption">Organizations more central than that month’s random model (named on ≥ 20 pages that month, above 95% of 100 random networks).</div>
+
+<div class="grid grid-cols-3 gap-3 mt-2 text-[15px] leading-snug">
+<div v-click class="mini-card"><b>12 → 0</b>, with the main break in <b>December 2001</b>: emergency → clean-up.</div>
+<div v-click class="mini-card mini-accent">A change in the <b>record</b>, not proof that cooperation fell.</div>
+<div v-click class="mini-card" style="background:#fdf5f1;border-left:4px solid var(--warn)"><b>Advocacy groups:</b> in the text, but no ties beyond chance. Their place in the record, not their real importance.</div>
+</div>
+
+<!--
+7:40–8:25 (about 45 s).
+Finally, time. We built one network per month, each with its own random model. An organization counts in a month if it is named on at least 20 pages that month and beats 95% of that month's 100 random networks.
+In September 2001, 12 organizations met that bar; by December 2002, none. The main break, in December 2001, is found by the data and coincides with the hand-off from emergency to clean-up.
+This is a change in how the record links organizations, not proof that cooperation fell.
+Last point: advocacy groups appear in the text, but none has a tie more frequent than chance under the strict test. That describes their place in the official record, not their real importance.
 -->
 
 ---
@@ -515,6 +497,92 @@ color: slate
 # Backup
 
 For questions
+
+---
+layout: two-cols-title
+columns: is-8
+color: white
+---
+
+:: title ::
+
+# Backup · Functional blocks, and an empty seat for the public
+
+:: left ::
+
+<div class="grid grid-cols-3 gap-2 text-[12.5px] leading-tight mt-1">
+<div class="blk"><b>Air monitoring</b><br>NIOSH, OSHA<div class="blk-n">46 orgs · 7 ties to hub</div></div>
+<div class="blk"><b>EPA + sampling labs</b><br>EPA, FEMA, labs<div class="blk-n">52 orgs · 21 ties to hub</div></div>
+<div class="blk"><b>Asbestos abatement</b><br>removal contractors<div class="blk-n">25 orgs · 13 ties to hub</div></div>
+<div class="blk"><b>Building owners</b><br>exterior clean-up program<div class="blk-n">199 orgs · 21 ties to hub</div></div>
+<div class="blk blk-hub"><b>City / state public health</b><br>DEP, Health Dept., Buildings, NYS Health<div class="blk-n">hub: 71 of 115 ties between blocks</div></div>
+<div class="blk"><b>WTC site operations</b><br>OEM, Mayor, DCAS, FDNY<div class="blk-n">48 orgs · 9 ties to hub</div></div>
+<div></div>
+<div class="blk blk-adv"><b>Advocacy groups</b><br>9/11 Env. Action, NRDC, Am. Lung Assn., NYCOSH<div class="blk-n">0 ties beyond chance</div></div>
+<div></div>
+</div>
+<div class="caption mt-1">Blocks of the validated network: ties kept only if more frequent than chance; 100 consensus runs. NIOSH / OSHA: federal workplace-safety agencies · FEMA: Federal Emergency Management Agency · OEM: NYC Office of Emergency Management · DCAS: NYC Dept. of Citywide Administrative Services · NYS: New York State.</div>
+
+:: right ::
+
+<div class="space-y-4 mt-6 text-[15px] leading-snug">
+<div v-click>Five working blocks, joined mainly through a sixth: <b>city and state public health</b>.</div>
+<div v-click class="big-shift"><span class="text-emerald-700">Advocacy groups</span><br><span class="shift-n">0 ties</span><br><span class="opacity-70 text-[13px]">beyond chance (strict test); 9–23 per city regulator. Present in the text; not a measure of their real importance.</span></div>
+<div v-click class="takeaway"><b>H1:</b> the regulators’ lead is real but mostly volume; the real-estate claim is not supported; advocacy groups sit at the edge.</div>
+</div>
+
+<!--
+Backup. Ties here are only those more frequent than chance. Advocacy groups have no such tie under the strict test; this describes their place in the official record, not their real importance.
+-->
+
+<style>
+.blk { background: #f7f7f5; border: 1px solid var(--grid); border-radius: 8px; padding: 6px 8px; }
+.blk-hub { background: #eef4fc; border-color: var(--accent); }
+.blk-adv { background: #edf8f3; border-color: var(--green); }
+.blk-n { color: var(--ink2); font-size: 11.5px; margin-top: 3px; }
+</style>
+
+---
+layout: top-title
+color: white
+---
+
+:: title ::
+
+# Backup · Explore: pages vs ties
+
+:: content ::
+
+<PagesVsTies class="mt-1" />
+<div class="caption">Every organization with at least one tie. Hover a point or search a name.</div>
+
+---
+layout: top-title
+color: white
+---
+
+:: title ::
+
+# Backup · Explore: raw vs frequency held fixed
+
+:: content ::
+
+<BeyondVolume />
+<div class="caption">Organizations named on ≥ 20 pages; global null model. Toggle groups, hover a line or search a name.</div>
+
+---
+layout: top-title
+color: white
+---
+
+:: title ::
+
+# Backup · Explore: month by month
+
+:: content ::
+
+<ConnectorsByMonth class="mx-auto" />
+<div class="caption">Counted: named on ≥ 20 pages that month and above 95% of that month’s 100 random networks. Hover or click a month.</div>
 
 ---
 layout: two-cols-title

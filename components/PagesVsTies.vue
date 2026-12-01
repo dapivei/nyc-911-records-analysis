@@ -91,5 +91,5 @@ svg { cursor: crosshair; }
 .tip { width: 150px; background: #f7f7f5; border-radius: 10px; padding: 8px 10px; line-height: 1.45; margin-top: 10px; font-size: 12.5px; }
 .tip-n { font-weight: 700; font-size: 13.5px; display: flex; align-items: center; }
 .tip-k { color: #52514e; font-size: 11.5px; margin-bottom: 4px; }
-.hint { color: #94a3b8; font-size: 11px; margin-top: 6px; }
+.hint { color: #6b6a66; font-size: 11px; margin-top: 6px; }
 </style>
