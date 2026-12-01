@@ -48,11 +48,11 @@ A memo, draft, review or comments about a press release or fact sheet is interna
 * with standard VADER;
 * with VADER adapted to this archive: archive-specific phrases ("below the standard", "exceeds the standard", "not detected") become marker words with a score, and agency names ("Office of Emergency Management") are removed.
 
-Scanned gibberish and sentences shorter than 5 or longer than 80 words are skipped.
+Unreadable scanned text and sentences shorter than 5 or longer than 80 words are skipped.
 
 **6. Rates and comparisons with 95% ranges** (`rate_table`, `tone_table`, `compare_legal`, `compare_tone`). Each number is recomputed 2,000 times on a random redraw of the documents (bootstrap, seed 1007). Pages and sentences from the same document are always drawn together. Group differences use the 95% range of the difference.
 
-**7. Checks** (`public_reassurance_checks`, `legal_words_by_theme`). Public reassurance is recomputed with long documents capped at 5,000 words and with City-written documents only. Legal words in internal documents are sorted by what the document is about: cleanup contracts and licenses, preparing for lawsuits, or other.
+**7. Checks** (`public_reassurance_checks`, `legal_words_by_theme`). Public reassurance is recomputed with long documents capped at 5,000 words and with City-written documents only. Legal words in internal documents are sorted by what the document is about: cleanup work, preparing for lawsuits, or other.
 
 **8. Hand checks** (`legal_matches_in_context`, `reassuring_matches_in_context`). Draw 30 random matches with the text around them, for reading by hand.
 

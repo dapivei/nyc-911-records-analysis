@@ -88,7 +88,7 @@ LEGAL_THEME_PATTERNS = {
     "litigation preparation": (r"notice of claim|claims? against|retain (?:all|any)|preserv\w+ (?:all|of|and)|\bfoil\b"
                                r"|freedom of information|recovery interview|interview\w* (?:agency )?staff"
                                r"|special litigation|litigation hold|lawsuits? (?:against|filed)|plaintiff"),
-    "cleanup contracts and licenses": (r"licens\w+|indemnif\w+|hold harmless|insurance|access agreement"
+    "cleanup work": (r"licens\w+|indemnif\w+|hold harmless|insurance|access agreement"
                                    r"|scope (?:a|b|of work)|cleaning (?:work|program|contract)|procurement|contractor"),
 }
 LEGAL_THEME_OTHER = "other legal coordination"
