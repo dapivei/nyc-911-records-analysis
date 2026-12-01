@@ -73,8 +73,12 @@ The analysis was organized into four parts:
 ![testing coverage of different types of buildings](../outputs/figures/spatial/testing%20coverage%20of%20different%20types%20of%20buildings.png)
 
 - Testing-page counts among buildings with testing records showed significant overall differences across building types (Kruskal–Wallis test, p = 0.008).
+ 
 - Hospitality buildings had the highest mean number of associated testing pages, while mixed-use buildings had the lowest.
-- However, no individual pairwise differences remained statistically significant after Holm correction.
+- However, no individual pairwise differences remained statistically significant after Dunn's post-hoc pairwise comparisons.
+![Dunn's post-hoc pairwise comparisons]
+(../outputs/figures/spatial/Dunn's%20post-hoc%20pairwise%20comparisons.png)
+
 - Conclusion: Building type was not significantly associated with the presence of testing-related records, although the overall distribution of testing-page counts differed across building types.
 
 ### 3.3 Building Characteristics
