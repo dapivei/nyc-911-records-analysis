@@ -13,7 +13,7 @@ OUT = ROOT / "outputs" / "language"
 FIGURES = ROOT / "outputs" / "figures" / "language"
 
 WINDOW_START, WINDOW_END = "2001-09-11", "2003-12-31"
-MIN_DOCUMENTS = 10          
+MIN_DOCUMENTS = 8           
 PER_WORDS = 10_000
 N_BOOTSTRAP = 2_000
 SEED = 1007

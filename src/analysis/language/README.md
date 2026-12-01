@@ -82,10 +82,9 @@ Unreadable scanned text and sentences shorter than 5 or longer than 80 words are
 | --- | --- |
 | `archive_document_types` | Documents in the archive, by type (Figure 1) |
 | `legal_talk_by_group` | Legal words by document group (Figure 2) |
-| `legal_talk_over_time` | Legal words in internal documents, by month (Figure 3) |
+| `legal_and_reassurance` | Legal words in internal documents by month, and reassuring phrases in public documents by quarter (Figure 3) |
 | `health_tone_over_time` | Tone of health sentences, by quarter (Figure 4) |
 | `tone_check` | Tone difference between public and internal documents (Figure 5) |
-| `inside_vs_public` | Legal words and reassuring phrases, by quarter (Figure 6) |
 
 ## Changing things
 
