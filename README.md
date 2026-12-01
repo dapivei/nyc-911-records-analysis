@@ -22,7 +22,7 @@ News coverage has focused on single documents, such as the Harding memo on possi
 | | Question | Main finding | Report |
 | --- | --- | --- | --- |
 | **RQ1** Organization network | Which organizations were most connected to others in the environmental response, beyond what their page counts predict? How did this change from September 2001 to December 2002? | Raw centrality mostly reflects paperwork volume. Coordinators (Port Authority, Mayor's Office, FDNY) are more central than expected; advocacy groups are barely connected. The number of organizations more central than expected fell from 12 in September 2001 to between 0 and 4 per month in late 2002. | [Network report](docs/02.network_analysis_report.md) |
-| **RQ2** Testing across buildings | Which buildings in Lower Manhattan have environmental testing records? Does this depend on building type and size? Did some buildings get testing records earlier than others? | Testing records are unevenly spread. Building type does not predict which buildings have one. Larger buildings are more likely to have them, but mostly because they appear in more documents. Commercial buildings did not get testing records earlier than residential ones. | [Spatial report](docs/spatial_analysis_report.md) |
+| **RQ2** Testing across buildings | Which buildings in Lower Manhattan have environmental testing records? Does this depend on distance from the World Trade Center site, building type and size? Did some buildings get testing records earlier than others? | Testing records are concentrated, and fall with distance from the WTC site (64% of buildings within ¼ mile have one, 24% at ½–1 mile). Building type does not predict which buildings have one. Larger buildings are somewhat more likely to have them, but size explains little. Commercial buildings did not get testing records earlier than residential ones. | [Spatial report](docs/03.spatial_analysis_report.md) |
 | **RQ3** Internal and public language | How did the City's internal documents differ from its public statements, in attention to legal matters and in tone about health risks? | Internal documents mention legal matters about 2.7 times as often as public documents. As legal attention rose in 2002, public reassurance declined rather than increased. | [Language report](docs/04.language_analysis_report.md) |
 
 All three analyses are complete.
@@ -46,14 +46,15 @@ All three analyses are complete.
 
 ![Organizations above each month's null model, month by month](outputs/figures/network/fig6_monthly_relay.png)
 
-### RQ2: Which buildings in Lower Manhattan have environmental testing records? Does this depend on building type and size? Did some buildings get testing records earlier than others?
+### RQ2: Which buildings in Lower Manhattan have environmental testing records? Does this depend on distance from the World Trade Center site, building type and size? Did some buildings get testing records earlier than others?
 
-* **Testing records are unevenly spread.** 319 of the 846 Lower Manhattan buildings in the archive have a testing record. Some tax blocks have many testing pages but few tested buildings. For example, block 1-00151 has 278 testing pages, but only 12.5% of its buildings have a testing record.
-* **Building type does not predict testing records** (chi-square test, p = 0.83).
-* **Larger buildings are more likely to have testing records, but this mostly follows paperwork.** Building area is the only characteristic that stays significant in the regression (p = 0.006). Buildings named on more pages are much more likely to have a testing record. Once page count is included, building size and type make little difference.
-* **Commercial buildings did not get testing records earlier than residential ones.** Based on the date of each building's first lab report, the difference disappears when we compare buildings named on a similar number of pages (log-rank p = 0.84). These dates show when testing appears in the archive, not who decided the order.
+* **Testing records are concentrated.** 319 of the 846 Lower Manhattan buildings in the archive (37.7%) have a testing record. The 10 most-named buildings hold 51% of all building–testing-page links, and 5 of 125 tax blocks hold 53%. Block 1-00151 has 278 testing-page links, all from one building, so only 12.5% of its buildings have a record.
+* **Coverage falls with distance from the World Trade Center site.** 64% of buildings within ¼ mile have a testing record, 43% at ¼–½ mile and 24% at ½–1 mile (chi-square p < 0.001). This is not adjusted for how often a building appears in the archive.
+* **Building type does not predict which buildings have a testing record** (chi-square p = 0.63). Among buildings that have one, office buildings are named on more testing pages than residential ones (median 2 vs 1, Dunn p = 0.017).
+* **Larger buildings are somewhat more likely to have a testing record, but size explains little.** Floor area is the only characteristic that stays significant in the regression (odds ratio 1.29 per standard deviation, p = 0.006; pseudo R² = 0.02). In the timing analysis, size stops mattering among buildings named on a similar number of pages, which suggests the size effect largely follows paperwork.
+* **Commercial buildings did not get testing records earlier than residential ones.** Residential buildings got their first lab reports earlier (median February vs June 2002), and among buildings named on a similar number of pages there is no difference (log-rank p = 0.95). These dates show when testing appears in the archive, not who decided the order.
 
-![Percentage of buildings with a lab or sampling report, by month after 9/11](outputs/figures/spatial/testing_timing.png)
+![Testing coverage by tax block, and by distance from the World Trade Center site](outputs/figures/spatial/rq2_fig3_map_coverage.png)
 
 ### RQ3: How did the City's internal documents differ from its public statements, in attention to legal matters and in tone about health risks?
 
@@ -70,12 +71,13 @@ Full methods, caveats and policy implications are in [`docs/`](docs/).
 | --- | --- | --- |
 | [NYC 9/11 Document Portal](https://sept11documents.cityofnewyork.us) (official City release) | One PDF per document | Direct download, or the mirror's bulk ZIP files |
 | [911records.org](https://911records.org) (independent mirror) | Document and page metadata, entity and building indexes, catalog changes | Polite scraping: 1 request per second, `robots.txt` respected, identifiable user agent, all responses cached |
+| [NYC Open Data](https://opendata.cityofnewyork.us) | Building footprints (BIN → BBL) and tax-block polygons, for RQ2 | API download on the first RQ2 run, cached in `data/raw/external/` |
 
 Data moves through four folders:
 
 | Folder | Contents | In git? |
 | --- | --- | --- |
-| `data/raw/` | Cached HTML, ZIPs and PDFs | No (large; recreated by ingestion) |
+| `data/raw/` | Cached HTML, ZIPs, PDFs and NYC Open Data downloads | No (large; recreated by ingestion and the RQ2 run) |
 | `data/interim/` | Output of each ingestion step | No |
 | `data/final/` | 7 joinable tables: `documents`, `pages`, `entities`, `entity_mentions`, `buildings`, `building_mentions`, `catalog_changes` | **Yes, with Git LFS** (about 180 MB) |
 | `data/processed/` | The same tables, cleaned for analysis | No (one command, about a minute) |
@@ -103,9 +105,9 @@ Every column is described in the [data dictionary](docs/00.ingestion_report.md#a
 │   ├── processing/               step 1: clean dates, text and names; build data/processed/
 │   └── analysis/
 │       ├── network/              RQ1: organization network, null models, communities, monthly networks
-│       ├── spatial/              RQ2: copies of the spatial notebooks in notebooks/03.*
+│       ├── spatial/              RQ2: tax blocks, distance from the WTC site, building tests, timing
 │       └── language/             RQ3: legal words, reassuring phrases, tone of health sentences
-├── notebooks/                    one walkthrough per step: 00 ingestion, 01 processing, 02 network, 03.1 to 03.4 spatial, 04 language
+├── notebooks/                    one walkthrough per step: 00 ingestion, 01 processing, 02 network, 03 spatial, 04 language
 ├── docs/                         one report per step
 └── outputs/
     ├── figures/{ingestion,processing,network,spatial,language}/   figures used in the reports
@@ -138,7 +140,8 @@ python -m src.processing.clean                # data/final -> data/processed (ab
 python -m src.processing.verify
 python -m src.analysis.network.run            # RQ1 tables and figures (about 30 min the first time, then minutes)
 python -m src.analysis.network.verify
-jupyter nbconvert --to notebook --execute --inplace notebooks/03.*.ipynb   # RQ2 (03.1 needs internet for NYC Open Data)
+python -m src.analysis.spatial.run            # RQ2 tables and figures (first run downloads NYC Open Data, then works offline)
+python -m src.analysis.spatial.verify
 jupyter nbconvert --to notebook --execute --inplace notebooks/04.language_analysis.ipynb   # RQ3
 ```
 
@@ -164,7 +167,7 @@ You only need to rerun the scraper to refresh the archive. It takes several hour
 | 0. Ingestion | [`src/ingestion/`](src/ingestion/README.md) | [`docs/00.ingestion_report.md`](docs/00.ingestion_report.md) | [`notebooks/00.data_ingestion.ipynb`](notebooks/00.data_ingestion.ipynb) |
 | 1. Processing | [`src/processing/`](src/processing/README.md) | [`docs/01.processing_report.md`](docs/01.processing_report.md) | [`notebooks/01.process_pipeline.ipynb`](notebooks/01.process_pipeline.ipynb) |
 | 2. Network (RQ1) | [`src/analysis/network/`](src/analysis/network/README.md) | [`docs/02.network_analysis_report.md`](docs/02.network_analysis_report.md) | [`notebooks/02.network_centrality.ipynb`](notebooks/02.network_centrality.ipynb) |
-| 3. Spatial (RQ2) | `src/analysis/spatial/` | [`docs/03.spatial_analysis_report.md`](docs/03.spatial_analysis_report.md) | [`notebooks/03.1` to `03.4`](notebooks/) |
+| 3. Spatial (RQ2) | [`src/analysis/spatial/`](src/analysis/spatial/README.md) | [`docs/03.spatial_analysis_report.md`](docs/03.spatial_analysis_report.md) | [`notebooks/03.spatial_testing_patterns.ipynb`](notebooks/03.spatial_testing_patterns.ipynb) |
 | 4. Language (RQ3) | [`src/analysis/language/`](src/analysis/language/README.md) | [`docs/04.language_analysis_report.md`](docs/04.language_analysis_report.md) | [`notebooks/04.language_analysis.ipynb`](notebooks/04.language_analysis.ipynb) |
 
 ## Reproducibility
