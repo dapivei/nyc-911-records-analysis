@@ -27,7 +27,7 @@ mdc: true
 
 <!--
 0:00–0:25. Title. One sentence: "In September the City finally released its 9/11 environmental records. We turned them into data."
-Timing plan: 0–2:25 motivation and questions · 2:25–6:00 the archive, pipeline, code and cleaning · 6:00–8:25 RQ1 network · 8:25–9:25 RQ2 and RQ3 (in progress) · 9:25–10 takeaways. Backup slides after “Thank you”.
+Timing plan: 0–2:25 motivation and questions · 2:25–6:00 the archive, pipeline, code and cleaning · 6:00–8:25 RQ1 network · 8:25–9:25 RQ2 and RQ3 · 9:25–10 takeaways. Backup slides after “Thank you”.
 -->
 
 ---
@@ -104,10 +104,10 @@ Which organizations are named across the different parts of the record beyond th
 <div class="rq-tag bg-emerald-600">RQ2 · Spatial</div>
 
 ### Where did testing go?
-Which Lower Manhattan buildings were tested, and how soon?
+Which Lower Manhattan buildings have testing records, and how soon did they get them?
 
-<div class="rq-h"><b>H2</b> Commercial hubs were tested earlier than residential zones.</div>
-<div class="status wip">In progress</div>
+<div class="rq-h"><b>H2</b> Commercial and large buildings got testing records earlier than residential and small ones.</div>
+<div class="status done">✓ Done</div>
 </div>
 <div v-click class="rq-card border-amber-500">
 <div class="rq-tag bg-amber-600">RQ3 · Language</div>
@@ -123,8 +123,8 @@ Did internal language about risk and liability move ahead of what the public was
 <div v-click class="mt-5 text-center text-[16px]">Reading the archive as data also shows its <b>limits</b>: whose files were released, and who is missing from them.</div>
 
 <!--
-1:50–2:25. Read the three questions only. RQ2 and RQ3 are being finished by teammates; we show what is ready for them at the end.
-TODO(RQ2 and RQ3 owners): the "In progress" badges are out of date (docs/spatial_analysis_report.md and docs/04.language_analysis_report.md are on main). Update the status and, if needed, the H2/H3 wording.
+1:50–2:25. Read the three questions only.
+TODO(RQ3 owner): the "In progress" badge is out of date (docs/04.language_analysis_report.md is on main). Update the status and, if needed, the H3 wording.
 -->
 
 ---
@@ -345,13 +345,13 @@ layout: section
 color: emerald
 ---
 
-# 3 · In progress
+# 3 · Testing and language
 
-Spatial testing (RQ2) and the language of liability (RQ3)
+Where testing went (RQ2) and the language of liability (RQ3)
 
 ---
 layout: two-cols-title
-columns: is-5
+columns: is-7
 color: white
 ---
 
@@ -361,31 +361,25 @@ color: white
 
 :: left ::
 
-<div class="relative h-[330px] rounded-xl overflow-hidden photo-frame">
-<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wtc-photo.jpg?width=1400" class="w-full h-full object-cover" alt="Aerial photograph of Ground Zero and Lower Manhattan, 23 September 2001" />
-</div>
-<div class="photo-credit mt-1">Lower Manhattan, 23 Sep 2001 · NOAA · public domain</div>
+<img src="@figures/spatial/rq2_fig3_map_coverage.png" class="fig w-full" alt="Share of each tax block's buildings with a testing record, and coverage by distance from the WTC site" />
+<div class="caption">846 buildings in 125 tax blocks. Coverage = share of buildings named on ≥ 1 testing page.</div>
 
 :: right ::
 
-<div class="rq-h mb-3"><b>H2</b> Commercial hubs show a concentration of early testing records compared with residential zones.</div>
+<div class="rq-h mb-3"><b>H2</b> Commercial and large buildings got testing records earlier than residential and small ones.</div>
 
-<div class="text-[14px] font-bold mb-1">Ready from the pipeline</div>
-<div class="grid grid-cols-2 gap-2 text-[13px]">
-<div class="ready">984 buildings with class, size, coordinates</div>
-<div class="ready">27,606 pages tagged with a building</div>
-<div class="ready">corrected dates, with day / month / year precision</div>
-<div class="ready warn">use page tags: <code>building_mentions</code> undercounts the most-tested buildings</div>
+<div class="space-y-2 text-[14px] leading-snug">
+<div v-click class="learn"><b>Distance matters most:</b> 64% of buildings within ¼ mile of the WTC site have a testing record, 24% at ½–1 mile.</div>
+<div v-click class="learn"><b>Building type does not:</b> 34–45% in every type.</div>
+<div v-click class="learn"><b>Size, a little:</b> larger floor area raises the odds (×1.29 per SD), but explains almost nothing.</div>
+<div v-click class="learn"><b>H2 not supported:</b> residential buildings got first lab reports <i>earlier</i> (Feb vs Jun 2002); among buildings named on similar numbers of pages, no difference by type or size.</div>
 </div>
 
-<div class="placeholder mt-4">
-<div class="font-bold">Results</div>
-<div class="opacity-70 text-[13px]">map of first test date by building class · commercial vs residential timing</div>
-</div>
+<div v-click class="takeaway mt-3 text-[13px]">Testing records follow <b>proximity and paperwork</b>, not building type. Distance is not yet adjusted for paperwork.</div>
 
 <!--
-8:25–8:55. Teammates' analysis. Replace the dashed box with the main map or result when ready.
-TODO(RQ2 owner): replace the "Results" placeholder with the main finding from docs/spatial_analysis_report.md; the RQ1 integration does not write RQ2 conclusions.
+8:25–8:55. One sentence per point. "319 of 846 Lower Manhattan buildings appear in testing records. The clearest pattern is distance: coverage drops from 64% near the site to 24% half a mile away. Type makes no difference (chi-square p = 0.63). Bigger buildings are slightly more likely to appear. And commercial buildings were not tested earlier: within similar paperwork, log-rank p = 0.95; for size, p = 0.28."
+Caveat if asked: "no record" is not "not tested"; the archive is mostly DEP's files. Full numbers: docs/03.spatial_analysis_report.md.
 -->
 
 ---
@@ -445,6 +439,7 @@ color: white
 <div v-click class="learn">The archive needed <b>cleaning before counting</b>: its dates alone invent events.</div>
 <div v-click class="learn"><b>Many organizations</b> lay above the null model <b>in fall 2001</b>, and very few in 2002.</div>
 <div v-click class="learn">Raw centrality mostly tracks <b>how often</b> an organization is named, in a record that is mostly DEP’s files.</div>
+<div v-click class="learn">Testing records cluster <b>near the WTC site</b>, not by building type; commercial buildings were not tested earlier.</div>
 <div v-click class="learn">Across all three analyses, counts from the archive (mentions, legal words, testing pages) must be read with <b>what the documents are, whose files they come from and what they cover</b>.</div>
 </div>
 </div>
