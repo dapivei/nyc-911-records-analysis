@@ -65,7 +65,7 @@ The analysis was organized into four parts:
 
 ### 3.2 Building Type
 
-- Testing presence did not differ significantly across building types (Chi-square test, p = 0.821).
+- Testing presence did not differ significantly across building types (Chi-square test, p = 0.831).
 
 ![test-related records of different types of buildings](../outputs/figures/spatial/test-related%20records%20of%20different%20types%20of%20buildings.png)
 
