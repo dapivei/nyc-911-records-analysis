@@ -76,9 +76,7 @@ The analysis was organized into four parts:
  
 - Hospitality buildings had the highest mean number of associated testing pages, while mixed-use buildings had the lowest.
 - However, no individual pairwise differences remained statistically significant after Dunn's post-hoc pairwise comparisons.
-![Dunn's post-hoc pairwise comparisons]
-(../outputs/figures/spatial/Dunn's%20post-hoc%20pairwise%20comparisons.png)
-
+![Dunn's post-hoc pairwise comparisons](../outputs/figures/spatial/Dunn's%20post-hoc%20pairwise%20comparisons.png)
 - Conclusion: Building type was not significantly associated with the presence of testing-related records, although the overall distribution of testing-page counts differed across building types.
 
 ### 3.3 Building Characteristics
