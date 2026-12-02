@@ -26,8 +26,8 @@ mdc: true
 <div class="photo-credit absolute bottom-3 left-14 z-10 text-white/70">Ground Zero, 28 Sep 2001 · Andrea Booher / FEMA · public domain</div>
 
 <!--
-0:00–0:25. Title. One sentence: "In September the City finally released its 9/11 environmental records. We turned them into data."
-Timing plan: 0–2:25 motivation and questions · 2:25–6:00 the archive, pipeline, code and cleaning · 6:00–8:25 RQ1 network · 8:25–9:25 RQ2 and RQ3 · 9:25–10 takeaways. Backup slides after “Thank you”.
+0:00–0:10. Title. One sentence: "In September the City finally released its 9/11 environmental records. We turned them into data."
+Timing plan (10:00): 0:00–2:00 everything before RQ1 (story, questions, pipeline, code, paperwork) · 2:00–4:40 RQ1 network · 4:40–7:10 RQ2 testing · 7:10–9:30 RQ3 language · 9:30–10:00 conclusion, open questions, links. Backup slides after “Thank you” (including the archive ladder, the date fix and the cleaning explorer).
 -->
 
 ---
@@ -75,7 +75,7 @@ Coverage focused on <b>single documents</b> (e.g. the Harding memo on possible l
 <div class="source-line">Sources: NYC Office of the Mayor, 8 Sep 2026 · CBS News · CNN, Sep 2026</div>
 
 <!--
-0:25–1:50. The story in order: Sep 18, 2001 “safe to breathe” → 2003 EPA Inspector General: not enough data to say so → Oct 2001 liability memo to the deputy mayor (35,000 potential plaintiffs) → 2023 records request, City says no records → 68 boxes found at DEP during the lawsuit → May 2026 judge: denial “arbitrary and capricious” → Sep 8, 2026 portal and settlement. End: the 68 boxes are in our data.
+0:10–0:45. The story in one breath: Sep 18, 2001 "safe to breathe" → EPA Inspector General: not enough data to say so → a 2001 liability memo → the City said it had no records → 68 boxes found at DEP during the lawsuit → Sep 8, 2026 portal and settlement.
 Point: the news reads one memo at a time. Our questions need the whole archive.
 -->
 
@@ -113,18 +113,17 @@ Which Lower Manhattan buildings have testing records, and how soon did they get 
 <div class="rq-tag bg-amber-600">RQ3 · Language</div>
 
 ### What were officials worried about?
-Did internal language about risk and liability move ahead of what the public was told?
+How did the City's internal language about legal and health risk differ from what the public was told?
 
-<div class="rq-h"><b>H3</b> Liability terms spike in internal memos weeks before public guidance changes.</div>
-<div class="status wip">In progress</div>
+<div class="rq-h"><b>H3</b> Internal documents talk more about legal matters, and public reassurance shifts as legal attention rises.</div>
+<div class="status done">✓ Done</div>
 </div>
 </div>
 
 <div v-click class="mt-5 text-center text-[16px]">Reading the archive as data also shows its <b>limits</b>: whose files were released, and who is missing from them.</div>
 
 <!--
-1:50–2:25. Read the three questions only.
-TODO(RQ3 owner): the "In progress" badge is out of date (docs/04.language_analysis_report.md is on main). Update the status and, if needed, the H3 wording.
+0:45–1:05. Read the three questions only; the hypotheses are on the cards.
 -->
 
 ---
@@ -136,21 +135,8 @@ color: sky
 
 How we built, cleaned and checked the archive
 
----
-layout: top-title
-color: white
----
-
-:: title ::
-
-# What we are working with: from the release down to one page
-
-:: content ::
-
-<ArchiveAnatomy />
-
 <!--
-2:25–3:25. Interactive: walk down the ladder. Release (where the pages are) → Collections (the 68 boxes: 71% of all pages; lab results, letters, inspections; 2001–2002) → Folders (organized by building, lab batch, person) → Page (one real page: its text, contaminants, organizations, building).
+Click straight through.
 -->
 
 ---
@@ -169,7 +155,8 @@ color: white
 <div class="text-center text-[12.5px] mt-2 opacity-75">every step ships with a <b>README</b> (how to run it) · a <b>report</b> (what it found) · a <b>notebook</b> (walkthrough) · a <b>verify.py</b> (checks)</div>
 
 <!--
-3:25–4:15. Interactive: hover the stages left to right; stop on Scrape (polite, cached, resumable), Text (99.6% from the PDFs’ own text) and Checks (counts match the site’s own totals).
+1:05–1:25. One pass left to right: scrape the site → read each page’s text (99.6% from the PDFs’ own text layer) → clean → check → analyse. Every step is a folder with a README, a report, a notebook and a verify.py.
+If asked about cleaning: backup slides (dates, cleaning explorer).
 -->
 
 ---
@@ -188,7 +175,7 @@ color: white
 
 :: right ::
 
-<div class="space-y-2 text-[13px] mt-1">
+<div class="space-y-1.5 text-[12px] mt-1 tight">
 <div v-click class="py-row"><b>Structure</b> one folder per step · small functions with type hints and docstrings · one <code>settings.py</code> per step</div>
 <div v-click class="py-row"><b>Text</b> compiled regular expressions (<code>re</code>) · <code>pathlib</code> · f-strings · comprehensions</div>
 <div v-click class="py-row"><b>Data</b> pandas <code>merge</code> · <code>groupby</code> · <code>explode</code> · <code>str.extract</code> · NumPy vectorization</div>
@@ -196,31 +183,25 @@ color: white
 <div v-click class="py-row"><b>Trust</b> <code>assert</code>-based checks on toy inputs and real recounts · fixed seeds (<code>np.random.default_rng</code>) · <code>with</code> blocks for files and workers</div>
 </div>
 
-<!--
-4:15–4:40. Code slide: hover a bar to list its modules. Same layout in every step; any function can be imported in a notebook (the notebooks do this); verify scripts make every number checkable.
--->
+<div v-click class="snippet mt-2">
+<div class="snippet-h">One real function: the RQ2 map’s numbers, per tax block (<span class="mono">spatial/geography.py</span>)</div>
 
----
-layout: top-title
-color: white
----
+```python
+def block_summary(df: pd.DataFrame) -> pd.DataFrame:
+    """Per tax block: study buildings, buildings with testing,
+    testing-page associations, coverage."""
+    return (df.dropna(subset=["tax_block"]).groupby("tax_block")
+        .agg(n_buildings=("bin", "nunique"),
+             n_tested=("has_testing", "sum"),
+             test_pages=("n_test_pages", "sum"))
+        .assign(coverage=lambda d: d["n_tested"] / d["n_buildings"])
+        .sort_values("test_pages", ascending=False).reset_index())
+```
 
-:: title ::
-
-# The site’s dates invent history
-
-:: content ::
-
-<img src="@figures/slides/s_dates_per_year.png" class="fig h-[285px] mx-auto" alt="Documents per year before and after the date correction" />
-
-<div class="grid grid-cols-3 gap-3 mt-3 text-[14px]">
-<div v-click class="mini-card"><b>The bug.</b> The site dates a document by the <i>earliest</i> date in its text: a lab-method date, a fax clock, a mention of 9/11.</div>
-<div v-click class="mini-card"><b>The fix.</b> Cross-check with the title’s month and year; drop dates repeated across documents that never match.</div>
-<div v-click class="mini-card mini-accent"><b>1994: 198 → 20 docs.</b> 6,638 dates filled in, 2,670 replaced, 1,270 flagged.</div>
 </div>
 
 <!--
-4:40–5:15. The 1994 spike is asbestos results from 2001–2003 that print a 1994 NIOSH method date on every sheet. Without this, any time series has events that never happened.
+1:25–1:40. Hover one bar: "every step is a package you can run or import; 130 assert checks." Last click, one sentence on the function: type hints, a docstring, one pandas chain (groupby, named aggregation, a lambda), no loops; it builds the table behind the RQ2 map.
 -->
 
 ---
@@ -230,14 +211,28 @@ color: white
 
 :: title ::
 
-# Cleaning, step by step: what we fixed and why
+# Before any result: here, a count measures paperwork first
 
 :: content ::
 
-<CleaningExplorer />
+<div class="grid grid-cols-4 gap-3 mt-1">
+<div v-click class="stat"><div class="stat-n">52%</div><div class="stat-l">of documents are one-page school air samples (Dept. of Education)</div></div>
+<div v-click class="stat"><div class="stat-n">74%</div><div class="stat-l">of pages are DEP’s files, and 79% of the pages that name an organization</div></div>
+<div v-click class="stat"><div class="stat-n">57%</div><div class="stat-l">of documents carry a litigation stamp: released because of the lawsuits</div></div>
+<div v-click class="stat stat-warn"><div class="stat-n">65%</div><div class="stat-l">of pages are usable prose; the rest are lab tables and forms</div></div>
+</div>
+
+<div class="text-[14px] font-bold mt-4 mb-1">So every analysis corrects for paperwork</div>
+<div class="grid grid-cols-3 gap-3 text-[14px]">
+<div v-click class="mini-card"><b>RQ1</b> compares each organization with random networks that keep its page count (null models).</div>
+<div v-click class="mini-card"><b>RQ2</b> compares buildings named on a similar number of pages.</div>
+<div v-click class="mini-card"><b>RQ3</b> counts words per 10,000, on usable pages only, with 95% bootstrap ranges.</div>
+</div>
+
+<div v-click class="takeaway mt-4 text-[14px]">Every result describes <b>the released record</b>: a shared page is not communication, no testing record is not “not tested”, and a document date stands in for the event date.</div>
 
 <!--
-5:15–6:00. Interactive, one tab per fix (the date fix was the slide before). Page text: stamps removed from the text, kept as data. Usable text: move the words slider to show why 40%. Then Names, and Off-topic if time allows.
+1:40–2:00. Say only the idea, not every number: "Most of the archive is one kind of paperwork from one agency, so a raw count mostly measures paperwork. Each question corrects for that: null models, comparing similar paperwork, rates per 10,000 words." Then RQ1.
 -->
 
 ---
@@ -248,6 +243,10 @@ color: amber
 # 2 · RQ1: Who connected the recorded response?
 
 A network of organizations named on the same pages
+
+<!--
+Click straight through.
+-->
 
 ---
 layout: two-cols-title
@@ -273,7 +272,7 @@ color: white
 </div>
 
 <!--
-6:00–6:45 (about 45 s).
+2:00–2:50 (about 50 s).
 We first asked which organizations look central. Two organizations are tied when they are named on the same page. That is co-occurrence in the archive, not communication.
 DEP, EPA and DOHMH rank highest. Careful with the word "regulators": EPA is a federal agency; our city-regulator group is DEP, DOHMH, DOB and HPD.
 But look at the chart: the more pages an organization is named on, the more organizations it is tied to (Spearman 0.44). A high rank can simply mean a lot of paperwork.
@@ -304,7 +303,7 @@ color: white
 </div>
 
 <!--
-6:45–7:40 (about 55 s).
+2:50–3:50 (about 60 s).
 We keep every organization's page count fixed and shuffle who appears with whom, 100 times. This global model shows how central an organization would be from volume alone.
 On the chart, the blue lines are city regulators: their median rank falls from the 98th to the 35th percentile. A high raw rank is not the same as being more connected than the model expects.
 Who stands out instead? Coordinators: the Port Authority, the Mayor's Office and FDNY.
@@ -333,7 +332,7 @@ color: white
 </div>
 
 <!--
-7:40–8:25 (about 45 s).
+3:50–4:40 (about 50 s).
 Finally, time. We built one network per month, each with its own random model. An organization counts in a month if it is named on at least 20 pages that month and beats 95% of that month's 100 random networks.
 In September 2001, 12 organizations met that bar; by December 2002, none. The main break, in December 2001, is found by the data and coincides with the hand-off from emergency to clean-up.
 This is a change in how the record links organizations, not proof that cooperation fell.
@@ -348,6 +347,10 @@ color: emerald
 # 3 · Testing and language
 
 Where testing went (RQ2) and the language of liability (RQ3)
+
+<!--
+Click straight through.
+-->
 
 ---
 layout: two-cols-title
@@ -378,8 +381,63 @@ color: white
 <div v-click class="takeaway mt-3 text-[13px]">Testing records follow <b>proximity and paperwork</b>, not building type. Distance is not yet adjusted for paperwork.</div>
 
 <!--
-8:25–8:55. One sentence per point. "319 of 846 Lower Manhattan buildings appear in testing records. The clearest pattern is distance: coverage drops from 64% near the site to 24% half a mile away. Type makes no difference (chi-square p = 0.63). Bigger buildings are slightly more likely to appear. And commercial buildings were not tested earlier: within similar paperwork, log-rank p = 0.95; for size, p = 0.28."
-Caveat if asked: "no record" is not "not tested"; the archive is mostly DEP's files. Full numbers: docs/03.spatial_analysis_report.md.
+4:40–5:50. "319 of 846 Lower Manhattan buildings appear in testing records. The clearest pattern is distance: coverage drops from 64% near the site to 24% half a mile to a mile away. Building type makes no difference (chi-square p = 0.63). Bigger buildings are slightly more likely to appear. And commercial buildings were not tested earlier." The next two slides show why.
+Caveat if asked: "no record" is not "not tested"; the archive is mostly DEP's files.
+-->
+
+---
+layout: two-cols-title
+columns: is-6
+color: white
+---
+
+:: title ::
+
+# RQ2 · Distance, size, or paperwork?
+
+:: left ::
+
+<img src="@figures/spatial/rq2_fig4_block_volume_vs_coverage.png" class="fig w-full" alt="Testing pages per tax block against the share of its buildings with a testing record" />
+<div class="caption">Each dot is a tax block: testing pages (links) against coverage.</div>
+
+:: right ::
+
+<div class="space-y-2 text-[13.5px] leading-snug">
+<div v-click class="learn"><b>Why tax blocks?</b> Most buildings are named on 0–1 testing pages, too sparse to map one by one. Every building (BIN) matched exactly one parcel (BBL), and every parcel one block.</div>
+<div v-click class="learn"><b>Volume vs coverage depends on which blocks:</b> among the 20 most-documented blocks, ρ = 0.13 (p = 0.59), since one building can carry a block’s links (1-00151: 278 links, 13% coverage). Across all 78 blocks with ≥ 3 buildings and ≥ 1 link, ρ = 0.52 (p &lt; 0.001).</div>
+<div v-click class="learn"><b>Size:</b> odds ratio 1.29 per SD of log floor area (95% CI 1.08–1.55, p = 0.006), but pseudo R² = 0.02: size explains about 2%.</div>
+<div v-click class="limit"><b>Not done yet:</b> distance has not been adjusted for paperwork. That is our first open question.</div>
+</div>
+
+<!--
+5:50–6:30. Why blocks (one sentence). Then the two ρ's: in the 20 busiest blocks one building can carry a block’s links, so volume and coverage look unrelated (0.13); across all 78 blocks, better-documented blocks have higher coverage (0.52), the paperwork effect again. Size: real but explains about 2%. End on what is not done: distance is not yet adjusted for paperwork.
+-->
+
+---
+layout: top-title
+color: white
+---
+
+:: title ::
+
+# RQ2 · Who got a first lab report sooner?
+
+:: content ::
+
+<img src="@figures/spatial/rq2_fig7_testing_timing.png" class="fig h-[270px] mx-auto" alt="Share of buildings with a first lab or sampling report, by month after 9/11" />
+
+<div class="grid grid-cols-4 gap-3 mt-3 text-[13.5px]">
+<div v-click class="mini-card"><b>Commercial vs residential</b><br>log-rank p = 0.069 overall</div>
+<div v-click class="mini-card mini-accent"><b>… same paperwork</b><br>p = 0.95 within thirds of pages</div>
+<div v-click class="mini-card"><b>Large vs small</b><br>p &lt; 0.001 overall</div>
+<div v-click class="mini-card mini-accent"><b>… same paperwork</b><br>p = 0.28 within thirds of pages</div>
+</div>
+
+<div v-click class="takeaway mt-3 text-[13px]">Residential buildings got first reports <b>earlier</b> (median Feb vs Jun 2002), much of it from the EPA residential clean-up that residents requested. Among buildings named on few pages none has a lab report; on many pages, about half do, whatever their size.</div>
+
+<!--
+6:30–7:10. Left panel: commercial vs residential, right: large vs small. Overall, large buildings were faster (p < 0.001); held to similar paperwork, neither type (p = 0.95) nor size (p = 0.28) matters. Residential buildings were actually earlier, much of it from the EPA clean-up residents requested.
+If asked: dates show when testing appears in the archive, not who decided the order; with inspection and survey forms added, p = 0.84 and 0.41.
 -->
 
 ---
@@ -394,31 +452,25 @@ color: white
 
 :: left ::
 
-<div class="rq-h mb-3"><b>H3</b> Internal memos show an early spike in liability and risk terms weeks before public-facing guidance adopts restrictive language.</div>
-
-<div class="text-[14px] font-bold mb-1">Ready from the pipeline</div>
-<div class="grid grid-cols-2 gap-2 text-[13px]">
-<div class="ready">150,550 usable pages, stamps removed</div>
-<div class="ready">corrected document dates for weekly series</div>
-<div class="ready">litigation stamp per page: why it was released</div>
-<div class="ready warn">no document-type label yet: memos vs. public guidance must be classified</div>
-</div>
-
-<div class="placeholder mt-4">
-<div class="font-bold">Results</div>
-<div class="opacity-70 text-[13px]">liability / risk terms per week · internal vs. public</div>
-</div>
+<img src="@figures/language/legal_and_reassurance.png" class="fig w-full" alt="Legal words in internal documents by month, and reassuring phrases in public documents by quarter, with 95% ranges" />
+<div class="caption">Internal memos, emails and briefings (1,509 documents) vs press releases, fact sheets and notices to residents (111). Per 10,000 words.</div>
 
 :: right ::
 
-<div class="relative h-[330px] rounded-xl overflow-hidden photo-frame">
-<img src="https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/particles.jpg" class="w-full h-full object-cover" alt="Magnified World Trade Center dust: concrete, glass fiber and chrysotile asbestos" />
+<div class="rq-h mb-3"><b>H3</b> Internal documents talk more about legal matters, and public reassurance shifts as legal attention rises.</div>
+
+<div class="space-y-2 text-[14px] leading-snug">
+<div v-click class="learn"><b>More legal talk inside:</b> internal documents use legal words 2.7× as often as public ones (95% range 1.4–7.2).</div>
+<div v-click class="learn"><b>It rose in 2002:</b> from about 1 per 10,000 words in fall 2001 to 2.5–6 in 2002, mostly in documents about the clean-up.</div>
+<div v-click class="learn"><b>Public reassurance fell:</b> phrases like “no health risk” went from 6.1 to 0 per 10,000 words by mid-2002, as the City moved from “the air is safe” to cleaning homes.</div>
+<div v-click class="learn"><b>Tone:</b> public health statements were <i>not</i> more reassuring than internal ones.</div>
 </div>
-<div class="photo-credit mt-1">WTC dust under the microscope: concrete, glass fiber, chrysotile asbestos · USGS · public domain</div>
+
+<div v-click class="takeaway mt-3 text-[13px]">Legal attention rose and public reassurance fell <b>at the same time</b>. That is timing, not cause.</div>
 
 <!--
-8:55–9:25. Teammates' analysis. Asbestos and its fiber types are the most common contaminant tags in the archive (44% of pages carry a tag).
-TODO(RQ3 owner): replace the "Results" placeholder with the main finding from docs/04.language_analysis_report.md; the "no document-type label yet" note may also be out of date.
+7:10–8:30. Point at the two panels: top, legal words in internal documents rising through 2002 (the shaded band is the apartment clean-up program); bottom, reassuring phrases in public documents falling to zero by mid-2002. About 70% of internal legal words in 2002 come from clean-up documents. Tone: public statements were not more reassuring.
+If asked: public documents end in March 2003; the 2003 spike is the federal collapse investigation and evidence preservation.
 -->
 
 ---
@@ -428,35 +480,85 @@ color: white
 
 :: title ::
 
-# What the records show, and what they can’t
+# RQ3 · How we measured language
 
 :: content ::
 
-<div class="grid grid-cols-2 gap-5 mt-1">
-<div>
-<div class="text-[15px] font-bold text-sky-700 mb-2">What we learned</div>
-<div class="space-y-2 text-[15px] leading-snug">
-<div v-click class="learn">The archive needed <b>cleaning before counting</b>: its dates alone invent events.</div>
-<div v-click class="learn"><b>Many organizations</b> lay above the null model <b>in fall 2001</b>, and very few in 2002.</div>
-<div v-click class="learn">Raw centrality mostly tracks <b>how often</b> an organization is named, in a record that is mostly DEP’s files.</div>
-<div v-click class="learn">Testing records cluster <b>near the WTC site</b>, not by building type; commercial buildings were not tested earlier.</div>
-<div v-click class="learn">Across all three analyses, counts from the archive (mentions, legal words, testing pages) must be read with <b>what the documents are, whose files they come from and what they cover</b>.</div>
-</div>
-</div>
-<div>
-<div class="text-[15px] font-bold text-rose-700 mb-2">What the record can’t show</div>
-<div class="space-y-2 text-[15px] leading-snug">
-<div v-click class="limit">A shared page is <b>not</b> communication or responsibility.</div>
-<div v-click class="limit">It is mostly <b>DEP’s view</b> of the response.</div>
-<div v-click class="limit">The <b>affected public</b> is largely missing from it.</div>
-</div>
-</div>
+<div class="grid grid-cols-4 gap-3 text-[13px] leading-snug">
+<div v-click class="mini-card"><b>Legal words.</b> Regular expressions from a word list in <span class="mono">settings.py</span>, after removing boilerplate (insurance “liability”, the Law Department’s fax header).</div>
+<div v-click class="mini-card"><b>Reassurance.</b> Phrases like “no health risk”, skipped when a negation or question comes within 40 characters before.</div>
+<div v-click class="mini-card"><b>Tone.</b> VADER sentiment, −1 to +1, in a standard and an adapted version (word scores changed for health language). We report both.</div>
+<div v-click class="mini-card"><b>Uncertainty.</b> Rates per 10,000 words on usable pages; 95% ranges from 2,000 resamples of <i>documents</i>, seeded by those documents so tables agree.</div>
 </div>
 
-<div v-click class="mt-5 text-center text-[17px] font-light">A question for policy, not a finding: should recovery have an owner as clear as the emergency, and the public a seat in the record?</div>
+<img src="@figures/language/tone_check.png" class="fig h-[205px] mx-auto mt-3" alt="Tone difference between public and internal documents, with standard and adapted VADER" />
+
+<div v-click class="takeaway mt-2 text-[13px]">Public minus internal tone: −0.032 adapted (95% range −0.055 to +0.007, includes 0), −0.061 standard. Public sentences were <b>not</b> more reassuring in either version.</div>
 
 <!--
-9:25–9:50. Three things we learned, three limits. End on the policy line from the network report.
+8:30–9:30. One card at a time: a word list with boilerplate removed; reassurance skipped when negated ("not safe"); VADER in two versions because it was built for everyday English; ranges from resampling documents. Then the figure: both versions say public sentences were not more reassuring (the adapted range includes 0).
+-->
+
+---
+layout: top-title
+color: white
+---
+
+:: title ::
+
+# Conclusion: what the hypotheses survived
+
+:: content ::
+
+<div class="space-y-3 text-[14.5px] leading-snug mt-1">
+<div v-click class="learn"><b>H1 · Network</b> <span class="verdict v-mixed">raw lead real, explained by volume</span><br>Regulators rank above advocacy groups, but mostly because they are named on more pages: after the null-model adjustment their betweenness percentile falls from 98 to 35. Advocacy groups have no tie more frequent than chance.</div>
+<div v-click class="learn"><b>H2 · Testing</b> <span class="verdict v-no">not supported</span><br>Commercial buildings were not tested earlier (log-rank p = 0.95 among buildings named on similar numbers of pages). <b>Distance</b> matters most: 64% of buildings within ¼ mile of the WTC site have a testing record, 24% at ½–1 mile.</div>
+<div v-click class="learn"><b>H3 · Language</b> <span class="verdict v-yes">legal talk inside: supported</span> <span class="verdict v-mixed">rise in 2002: partly</span> <span class="verdict v-no">more reassuring tone in public: not supported</span><br>As internal legal attention rose in 2002, public reassurance declined.</div>
+</div>
+
+<div v-click class="takeaway mt-4 text-[14px]"><b>Two threads run through all three.</b> Raw counts mostly track <b>paperwork and whose files were released</b>. And the <b>clean-up</b> shows up twice: the Law Department’s rise in the network runs through clean-up contracts and licenses, and about 70% of internal legal words in 2002 come from clean-up documents (agreement, not independent proof).</div>
+
+<!--
+9:30–9:45. Read only the verdict chips, one line each, then one sentence for the two threads (paperwork; the clean-up).
+-->
+
+---
+layout: two-cols-title
+columns: is-6
+color: white
+---
+
+:: title ::
+
+# What the records can’t show, and what we still don’t know
+
+:: left ::
+
+<div class="text-[15px] font-bold text-rose-700 mb-2">What the record can’t show</div>
+<div class="space-y-2 text-[14px] leading-snug">
+<div v-click class="limit">A shared page is <b>not</b> communication or responsibility.</div>
+<div v-click class="limit">No testing record is <b>not</b> “not tested”: testing by EPA, owners or private firms may be missing.</div>
+<div v-click class="limit">Timing is <b>not</b> cause: legal words rising and reassurance falling together does not show one drove the other.</div>
+<div v-click class="limit">It is mostly <b>DEP’s view</b>, and the <b>affected public</b> is largely missing from it.</div>
+</div>
+
+:: right ::
+
+<div class="text-[15px] font-bold text-sky-700 mb-2">Open questions</div>
+<div class="space-y-2 text-[14px] leading-snug">
+<div v-click class="learn">Does testing still cluster near the WTC site once <b>paperwork is held fixed</b>?</div>
+<div v-click class="learn">Did the <b>lab results</b> change as public reassurance fell? (compare the values on result sheets with the standards)</div>
+<div v-click class="learn">Would the network and testing patterns hold in <b>other agencies’ files</b> (EPA, owners, private firms)?</div>
+<div v-click class="learn">Data fixes still open: 234 ID-only documents, the building-link gap, a <b>document-type label</b> to separate memos from forms.</div>
+</div>
+
+
+:: default ::
+
+<div v-click class="policy">For policy, not a finding: recovery needs an owner as clear as the emergency, the public a seat in the record, and disaster records released <b>across all agencies</b>, because whose files are released changes what the record appears to say.</div>
+
+<!--
+9:45–9:55. Point at the two columns: one limit and one open question aloud (distance not yet adjusted for paperwork), then the policy line.
 -->
 
 ---
@@ -464,24 +566,26 @@ layout: cover
 color: black
 ---
 
-<div class="absolute inset-0 cover-photo" style="background-image: linear-gradient(90deg, rgba(10,10,10,.94) 0%, rgba(10,10,10,.8) 55%, rgba(10,10,10,.45) 100%), url('https://commons.wikimedia.org/wiki/Special:FilePath/Wtc-photo.jpg?width=1920');"></div>
+<div class="absolute inset-0 cover-photo" style="background-image: linear-gradient(90deg, rgba(10,10,10,.94) 0%, rgba(10,10,10,.86) 60%, rgba(10,10,10,.7) 100%), url('https://commons.wikimedia.org/wiki/Special:FilePath/Wtc-photo.jpg?width=1920');"></div>
 
 <div class="relative z-10">
 
 # Thank you
 
-<div class="text-lg font-light mt-2 mb-6">Code, data, reports and notebooks:<br><b>github.com/dapivei/nyc-911-records-analysis</b></div>
+<div class="text-[15px] font-light mt-1 mb-4 opacity-90">Questions? Everything behind these slides is open: scan, click, or pick a step.</div>
 
-<div class="text-[12px] opacity-75 max-w-[38rem] leading-relaxed">
-Photos (public domain, U.S. federal government): Andrea Booher / FEMA · U.S. Navy, Eric J. Tilford · NOAA · USGS Denver Microbeam Laboratory.<br>
-Sources: NYC Office of the Mayor, “25 Years Later, Mamdani Administration Opens City’s 9/11 Records to the Public”, 8 Sep 2026 · CBS News · CNN, Sep 2026.<br>
+<ProjectLinks />
+
+<div class="text-[10px] opacity-60 max-w-[52rem] leading-relaxed mt-4">
+Photos (public domain, U.S. federal government): Andrea Booher / FEMA · U.S. Navy, Eric J. Tilford · NOAA.
+Sources: NYC Office of the Mayor, “25 Years Later, Mamdani Administration Opens City’s 9/11 Records to the Public”, 8 Sep 2026 · CBS News · CNN, Sep 2026.
 Data: NYC 9/11 Document Portal and the 911records.org mirror.
 </div>
 
 </div>
 
 <!--
-9:50–10:00. Questions; backup slides follow.
+9:55–10:00. Point to the QR codes: the left one opens the full report (README + reports 00–04, 69 pages), the middle one the repository. If someone asks how a result was computed, hover that step on the right: its folder, the command that reproduces it, and its notebook. Backup slides follow.
 -->
 
 ---
@@ -531,6 +635,7 @@ color: white
 <div class="py-row"><b>Ingestion</b> every document has all its pages; Bates numbers consistent; entity links equal the site’s own counts for 15,583 of 15,586 entities</div>
 <div class="py-row"><b>Processing</b> raw documents = kept + removed; dates in range; date rules tested on hand-made titles; <code>has_usable_text</code> recomputed from settings</div>
 <div class="py-row"><b>Network</b> metrics on toy graphs with hand-computed answers; edge weights recounted from raw mentions; null model keeps both degree sequences</div>
+<div class="py-row"><b>Spatial</b> distance, BIN → tax block and coverage on toy inputs with known answers; 19 checks recompute the reported RQ2 numbers</div>
 <div class="py-row warn-row"><b>Known issues, written down</b> 234 ID-only documents; lost change type; <code>building_mentions</code> undercount</div>
 </div>
 
@@ -538,3 +643,60 @@ color: white
 
 <img src="@figures/network/fig9_whose_files.png" class="fig h-[350px] mx-auto" alt="Share of each organization's pages from DEP's own files" />
 <div class="caption">79% of pages naming an organization come from DEP’s files; coordinators are named across agencies.</div>
+
+---
+layout: top-title
+color: white
+---
+
+:: title ::
+
+# Backup · The archive, from the release down to one page
+
+:: content ::
+
+<ArchiveAnatomy />
+
+<!--
+Backup. Walk down the ladder: release → collections (the 68 boxes: 71% of all pages) → folders → one real page.
+-->
+
+---
+layout: top-title
+color: white
+---
+
+:: title ::
+
+# Backup · The site’s dates invent history
+
+:: content ::
+
+<img src="@figures/slides/s_dates_per_year.png" class="fig h-[285px] mx-auto" alt="Documents per year before and after the date correction" />
+
+<div class="grid grid-cols-3 gap-3 mt-3 text-[14px]">
+<div v-click class="mini-card"><b>The bug.</b> The site dates a document by the <i>earliest</i> date in its text: a lab-method date, a fax clock, a mention of 9/11.</div>
+<div v-click class="mini-card"><b>The fix.</b> Cross-check with the title’s month and year; drop dates repeated across documents that never match.</div>
+<div v-click class="mini-card mini-accent"><b>1994: 198 → 20 docs.</b> 6,638 dates filled in, 2,670 replaced, 1,270 flagged.</div>
+</div>
+
+<!--
+Backup. The 1994 spike is asbestos results from 2001–2003 that print a 1994 NIOSH method date on every sheet. Without this, any time series has events that never happened.
+-->
+
+---
+layout: top-title
+color: white
+---
+
+:: title ::
+
+# Backup · Cleaning, step by step
+
+:: content ::
+
+<CleaningExplorer />
+
+<!--
+Backup. Interactive, one tab per fix (the date fix was the slide before). Page text: stamps removed from the text, kept as data. Usable text: move the words slider to show why 40%.
+-->
