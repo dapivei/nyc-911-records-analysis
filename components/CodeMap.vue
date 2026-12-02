@@ -12,7 +12,8 @@ const ROLES = [
 ]
 const STEPS = [
   { id: 'ingestion', label: 'ingestion' }, { id: 'processing', label: 'processing' },
-  { id: 'analysis/network', label: 'analysis / network' }, { id: 'presentation', label: 'presentation' },
+  { id: 'analysis/network', label: 'network · RQ1' }, { id: 'analysis/spatial', label: 'spatial · RQ2' },
+  { id: 'analysis/language', label: 'language · RQ3' }, { id: 'presentation', label: 'presentation' },
 ]
 const total = (rows, key) => rows.reduce((s, m) => s + m[key], 0)
 const bars = computed(() => STEPS.map(s => {
