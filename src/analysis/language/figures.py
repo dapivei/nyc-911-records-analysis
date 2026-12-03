@@ -116,6 +116,40 @@ def legal_and_reassurance(monthly: pd.DataFrame, by_quarter: pd.DataFrame,
     return fig
 
 
+def legal_and_reassurance_slide(monthly: pd.DataFrame, by_quarter: pd.DataFrame,
+                                path: Path = FIGURES / "legal_and_reassurance_slide.png"):
+    """Slide version of legal_and_reassurance: larger text, no title or notes, through March 2003
+    (the last month with public documents)."""
+    legal = monthly[(monthly["documents"] >= MIN_ROLLING_DOCUMENTS) & (monthly["month"].astype(str) <= "2003-03")].copy()
+    legal["when"] = _to_timestamp(legal["month"])
+    public = by_quarter[(by_quarter["measure"] == "reassuring phrases") & (by_quarter["group"] == "public")
+                        & (by_quarter["documents"] >= MIN_DOCUMENTS)].copy()
+    quarters = pd.period_range("2001Q3", "2003Q1", freq="Q").astype(str)
+    public = public.set_index("quarter").reindex(quarters).rename_axis("quarter").reset_index()
+    public["when"] = _to_timestamp(public["quarter"])
+    with plt.rc_context({"font.size": 13}):
+        fig, (top, bottom) = plt.subplots(2, 1, figsize=(8.6, 7.2), sharex=True, gridspec_kw={"hspace": 0.38})
+        for ax, rows, group, title in [(top, legal, "internal", "Legal words in internal documents, by month"),
+                                       (bottom, public, "public", "Reassuring phrases in public documents, by quarter")]:
+            color = GROUP_COLORS[group]
+            ax.axvspan(pd.Timestamp("2002-04-01"), pd.Timestamp("2002-09-30"), color=GRID, alpha=0.6, zorder=0)
+            ax.fill_between(rows["when"], rows["ci_low"], rows["ci_high"], color=color, alpha=0.15, linewidth=0)
+            ax.plot(rows["when"], rows["rate_per_10k"], color=color, linewidth=3, marker="o", markersize=7,
+                    markeredgecolor=SURFACE, markeredgewidth=1.5, zorder=3)
+            ax.set_ylim(0, None)
+            ax.set_ylabel("Per 10,000 words")
+            ax.set_title(title, loc="left", fontsize=15, color=TEXT)
+            ax.tick_params(labelbottom=True)
+            ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 4, 7, 10]))
+            ax.xaxis.set_major_formatter(mdates.DateFormatter("%b\n%Y"))
+        bottom.text(pd.Timestamp("2002-07-01"), bottom.get_ylim()[1] * 0.95, "Apartment cleanup\nprogram",
+                    ha="center", va="top", fontsize=12, color=TEXT_MUTED)
+        bottom.set_xlim(pd.Timestamp("2001-08-01"), pd.Timestamp("2003-04-15"))
+        fig.subplots_adjust(top=0.95, bottom=0.09, left=0.1, right=0.98)
+        fig.savefig(path, dpi=200)
+    return fig
+
+
 def archive_document_types(kinds: pd.DataFrame, path: Path = FIGURES / "archive_document_types.png"):
     """All cleaned documents by kind; the three groups compared in this analysis are colored."""
     rows = kinds.iloc[::-1]

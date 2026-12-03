@@ -17,7 +17,7 @@ mdc: true
 
 # After the Dust
 
-<div class="text-2xl font-light mt-2 mb-8 max-w-[34rem] leading-snug">Reading New York City’s 9/11 records as data: networks, testing and the language of liability</div>
+<div class="text-2xl font-light mt-2 mb-8 max-w-[34rem] leading-snug">Reading New York City’s 9/11 records as data: networks, testing and official language</div>
 
 **Daniela Pinto Veizaga · Beibei Xia · You Fan · Betty Cui**
 
@@ -112,10 +112,10 @@ Which Lower Manhattan buildings have testing records, and how soon did they get 
 <div v-click class="rq-card border-amber-500">
 <div class="rq-tag bg-amber-600">RQ3 · Language</div>
 
-### What were officials worried about?
-How did the City's internal language about legal and health risk differ from what the public was told?
+### Internal and public language
+How did the City's internal documents differ from its public statements, in attention to legal matters and in tone about health risks?
 
-<div class="rq-h"><b>H3</b> Internal documents talk more about legal matters, and public reassurance shifts as legal attention rises.</div>
+<div class="rq-h"><b>H3</b> Internal documents mention legal matters more often, legal attention rises over time, and public statements sound more reassuring than internal ones.</div>
 <div class="status done">✓ Done</div>
 </div>
 </div>
@@ -346,7 +346,7 @@ color: emerald
 
 # 3 · Testing and language
 
-Where testing went (RQ2) and the language of liability (RQ3)
+Where testing went (RQ2) and official language (RQ3)
 
 <!--
 Click straight through.
@@ -448,16 +448,16 @@ color: white
 
 :: title ::
 
-# RQ3 · What were officials worried about?
+# RQ3 · Internal and public language
 
 :: left ::
 
-<img src="@figures/language/legal_and_reassurance.png" class="fig w-full" alt="Legal words in internal documents by month, and reassuring phrases in public documents by quarter, with 95% ranges" />
+<img src="@figures/language/legal_and_reassurance_slide.png" class="fig w-full" alt="Legal words in internal documents by month, and reassuring phrases in public documents by quarter, with 95% ranges" />
 <div class="caption">Internal memos, emails and briefings (1,509 documents) vs press releases, fact sheets and notices to residents (111). Per 10,000 words.</div>
 
 :: right ::
 
-<div class="rq-h mb-3"><b>H3</b> Internal documents talk more about legal matters, and public reassurance shifts as legal attention rises.</div>
+<div class="rq-h mb-3"><b>H3</b> Internal documents mention legal matters more often, legal attention rises over time, and public statements sound more reassuring than internal ones.</div>
 
 <div class="space-y-2 text-[14px] leading-snug">
 <div v-click class="learn"><b>More legal talk inside:</b> internal documents use legal words 2.7× as often as public ones (95% range 1.4–7.2).</div>
@@ -466,7 +466,7 @@ color: white
 <div v-click class="learn"><b>Tone:</b> public health statements were <i>not</i> more reassuring than internal ones.</div>
 </div>
 
-<div v-click class="takeaway mt-3 text-[13px]">Legal attention rose and public reassurance fell <b>at the same time</b>. That is timing, not cause.</div>
+<div v-click class="takeaway mt-3 text-[13px]">Legal attention rose and public reassurance fell <b>over the same period</b>. That is timing, not cause.</div>
 
 <!--
 7:10–8:30. Point at the two panels: top, legal words in internal documents rising through 2002 (the shaded band is the apartment clean-up program); bottom, reassuring phrases in public documents falling to zero by mid-2002. About 70% of internal legal words in 2002 come from clean-up documents. Tone: public statements were not more reassuring.
@@ -491,9 +491,9 @@ color: white
 <div v-click class="mini-card"><b>Uncertainty.</b> Rates per 10,000 words on usable pages; 95% ranges from 2,000 resamples of <i>documents</i>, seeded by those documents so tables agree.</div>
 </div>
 
-<img src="@figures/language/tone_check.png" class="fig h-[205px] mx-auto mt-3" alt="Tone difference between public and internal documents, with standard and adapted VADER" />
+<img src="@figures/language/tone_check.png" class="fig h-[235px] mx-auto mt-3" alt="Tone difference between public and internal documents, with standard and adapted VADER" />
 
-<div v-click class="takeaway mt-2 text-[13px]">Public minus internal tone: −0.032 adapted (95% range −0.055 to +0.007, includes 0), −0.061 standard. Public sentences were <b>not</b> more reassuring in either version.</div>
+<div v-click class="takeaway mt-2 text-[13px]">Public sentences were <b>not</b> more reassuring in either version of VADER.</div>
 
 <!--
 8:30–9:30. One card at a time: a word list with boilerplate removed; reassurance skipped when negated ("not safe"); VADER in two versions because it was built for everyday English; ranges from resampling documents. Then the figure: both versions say public sentences were not more reassuring (the adapted range includes 0).
