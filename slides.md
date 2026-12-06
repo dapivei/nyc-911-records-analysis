@@ -344,9 +344,9 @@ layout: section
 color: emerald
 ---
 
-# 3 · Testing and language
+# 3 · RQ2: Where did testing go?
 
-Where testing went (RQ2) and official language (RQ3)
+Which buildings have testing records, and how soon
 
 <!--
 Click straight through.
@@ -441,6 +441,19 @@ If asked: dates show when testing appears in the archive, not who decided the or
 -->
 
 ---
+layout: section
+color: violet
+---
+
+# 4 · RQ3: Internal and public language
+
+Legal words, reassuring phrases and tone in the City's own documents
+
+<!--
+Click straight through.
+-->
+
+---
 layout: two-cols-title
 columns: is-7
 color: white
@@ -448,7 +461,39 @@ color: white
 
 :: title ::
 
-# RQ3 · Internal and public language
+# RQ3 · How did internal and public documents differ?
+
+:: left ::
+
+<img src="@figures/language/archive_document_types.png" class="fig w-full mt-14" alt="Documents in the archive by type, with internal documents, public documents and news articles highlighted" />
+<div class="caption">We compare the three colored groups. Sept 2001 – Dec 2003, readable pages only.</div>
+
+:: right ::
+
+<div class="text-[13px] leading-snug space-y-1.5">
+<div class="mini-card"><b>Question.</b> How did the City's internal documents differ from its public statements, in attention to legal matters and in tone about health risks?</div>
+<div class="rq-h"><b>Hypothesis</b> Internal documents mention legal matters more often, legal attention rises over time, and public statements sound more reassuring than internal ones.</div>
+<div v-click class="learn"><b>Legal words:</b> 15 legal words selected from the Loughran–McDonald dictionary (liability, lawsuit, attorney…), measured by counting the number of legal words per 10,000 words, after removing boilerplate.</div>
+<div v-click class="learn"><b>Reassurance:</b> phrases saying a health risk is low or absent (“no health risk”, “safe to return”, “below the standard”, “low levels”), per 10,000 words, skipped when negated (“not safe”).</div>
+<div v-click class="learn"><b>Tone:</b> VADER sentiment of health sentences, −1 (sounds dangerous) to +1 (sounds safe), standard and adapted.<br><b>Adapted VADER:</b> agency names removed, phrases like “below the standard” scored as reassuring and “exceeds the standard” as alarming, and everyday words like “disaster” and “help” set to 0.</div>
+<div v-click class="text-[12px] text-[#52514e]">95% ranges from 2,000 resamples of documents.</div>
+</div>
+
+<!--
+7:10–7:50. The question and hypothesis, then the data: the archive is mostly lab results; we compare internal memos and emails (1,509 documents), public statements (111) and news (218). Public documents are few, so their ranges are wide.
+Then the three measures. VADER is a standard sentiment tool built for everyday English, so we also built a version adapted to this archive (lists in settings.py). We report both.
+If asked: boilerplate removed before counting legal words includes insurance "liability" clauses and Law Department fax headers. Reassurance is skipped when a negation or question comes within 40 characters before.
+-->
+
+---
+layout: two-cols-title
+columns: is-7
+color: white
+---
+
+:: title ::
+
+# RQ3 · Legal words and reassuring phrases
 
 :: left ::
 
@@ -457,19 +502,16 @@ color: white
 
 :: right ::
 
-<div class="rq-h mb-3"><b>H3</b> Internal documents mention legal matters more often, legal attention rises over time, and public statements sound more reassuring than internal ones.</div>
-
-<div class="space-y-2 text-[14px] leading-snug">
-<div v-click class="learn"><b>More legal talk inside:</b> internal documents use legal words 2.7× as often as public ones (95% range 1.4–7.2).</div>
-<div v-click class="learn"><b>It rose in 2002:</b> from about 1 per 10,000 words in fall 2001 to 2.5–6 in 2002, mostly in documents about the clean-up.</div>
-<div v-click class="learn"><b>Public reassurance fell:</b> phrases like “no health risk” went from 6.1 to 0 per 10,000 words by mid-2002, as the City moved from “the air is safe” to cleaning homes.</div>
-<div v-click class="learn"><b>Tone:</b> public health statements were <i>not</i> more reassuring than internal ones.</div>
+<div class="space-y-3 text-[15.5px] leading-snug mt-2">
+<div v-click class="learn"><b>More legal attention internally:</b> internal documents use legal words 2.7× as often as public ones (95% range 1.4–7.2).</div>
+<div v-click class="learn"><b>Legal related content rose in 2002:</b> from about 1 per 10,000 words in fall 2001 to 2.5–6 in 2002. About 70% came from documents about the City and EPA program, started in May 2002, to clean apartments near Ground Zero (contracts, licenses, insurance).</div>
+<div v-click class="learn"><b>Public reassurance declined:</b> phrases like “no health risk” went from 6.1 to 0 per 10,000 words by mid-2002, as the City moved from “the air is safe” to cleaning homes.</div>
 </div>
 
-<div v-click class="takeaway mt-3 text-[13px]">Legal attention rose and public reassurance fell <b>over the same period</b>. That is timing, not cause.</div>
+<div v-click class="takeaway mt-4 text-[15px]">Legal attention rose and public reassurance fell <b>over the same period</b>.</div>
 
 <!--
-7:10–8:30. Point at the two panels: top, legal words in internal documents rising through 2002 (the shaded band is the apartment clean-up program); bottom, reassuring phrases in public documents falling to zero by mid-2002. About 70% of internal legal words in 2002 come from clean-up documents. Tone: public statements were not more reassuring.
+7:50–8:50. Point at the two panels: top, legal words in internal documents rising through 2002 (the shaded band is the apartment clean-up program); bottom, reassuring phrases in public documents falling to zero by mid-2002. About 70% of internal legal words in 2002 come from clean-up documents.
 If asked: public documents end in March 2003; the 2003 spike is the federal collapse investigation and evidence preservation.
 -->
 
@@ -480,23 +522,20 @@ color: white
 
 :: title ::
 
-# RQ3 · How we measured language
+# RQ3 · Tone of health sentences
 
 :: content ::
 
-<div class="grid grid-cols-4 gap-3 text-[13px] leading-snug">
-<div v-click class="mini-card"><b>Legal words.</b> Regular expressions from a word list in <span class="mono">settings.py</span>, after removing boilerplate (insurance “liability”, the Law Department’s fax header).</div>
-<div v-click class="mini-card"><b>Reassurance.</b> Phrases like “no health risk”, skipped when a negation or question comes within 40 characters before.</div>
-<div v-click class="mini-card"><b>Tone.</b> VADER sentiment, −1 to +1, in a standard and an adapted version (word scores changed for health language). We report both.</div>
-<div v-click class="mini-card"><b>Uncertainty.</b> Rates per 10,000 words on usable pages; 95% ranges from 2,000 resamples of <i>documents</i>, seeded by those documents so tables agree.</div>
+<img src="@figures/language/health_tone_over_time.png" class="fig h-[365px] mx-auto" alt="Average tone of health sentences by quarter for internal documents, public documents and news articles, adapted VADER, with 95% ranges" />
+
+<div class="grid grid-cols-2 gap-4 mt-4 text-[16px] leading-snug">
+<div v-click class="learn"><b>News articles</b> were the most negative about health risks throughout.</div>
+<div v-click class="learn"><b>Public vs internal:</b> public documents were <i>not</i> more reassuring, in either version of VADER.</div>
 </div>
 
-<img src="@figures/language/tone_check.png" class="fig h-[235px] mx-auto mt-3" alt="Tone difference between public and internal documents, with standard and adapted VADER" />
-
-<div v-click class="takeaway mt-2 text-[13px]">Public sentences were <b>not</b> more reassuring in either version of VADER.</div>
-
 <!--
-8:30–9:30. One card at a time: a word list with boilerplate removed; reassurance skipped when negated ("not safe"); VADER in two versions because it was built for everyday English; ranges from resampling documents. Then the figure: both versions say public sentences were not more reassuring (the adapted range includes 0).
+8:50–9:30. Adapted VADER by quarter. Green: news is the most negative throughout. Orange: public documents start below internal in fall 2001 and rise toward neutral in 2002, but with only 10 to 25 public documents per quarter the band is wide and overlaps blue in most quarters.
+If asked, all quarters together: public minus internal is −0.06 with standard VADER and −0.03 with adapted VADER (range includes 0). Neither says public sounded safer.
 -->
 
 ---
